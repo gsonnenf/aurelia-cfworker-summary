@@ -3,6 +3,11 @@ import { SummaryList } from '../models/SummaryList';
 import { SummaryItem } from '../models/SummaryItem';
 import { DisplayType, IUiMessageDisplay } from '../contracts/ui/IDisplayMessage';
 
+interface ContextMenuItem {
+  label: string;
+  action: () => void;
+}
+
 
 export class SummaryListView {
   @bindable lists: SummaryList[] = [];
@@ -18,6 +23,80 @@ export class SummaryListView {
   @bindable selectedItems: SummaryItem[] = [];
 
   private readonly messageDisplay = resolve(IUiMessageDisplay);
+
+  readonly masterAddMenuItems: ContextMenuItem[] = [
+    { label: 'Placeholder 1', action: () => this.messageDisplay.displayMessage('List add: Placeholder 1', DisplayType.Info) },
+    { label: 'Placeholder 2', action: () => this.messageDisplay.displayMessage('List add: Placeholder 2', DisplayType.Info) },
+  ];
+
+  readonly detailAddMenuItems: ContextMenuItem[] = [
+    { label: 'Placeholder 1', action: () => this.messageDisplay.displayMessage('Item add: Placeholder 1', DisplayType.Info) },
+    { label: 'Placeholder 2', action: () => this.messageDisplay.displayMessage('Item add: Placeholder 2', DisplayType.Info) },
+  ];
+
+  openMenuItems: ContextMenuItem[] | null = null;
+  menuPositioned = false;
+  menuElement?: HTMLElement;
+  private static readonly menuEdgeMargin = 4;
+
+  private readonly onDocumentPointerDown = (event: PointerEvent) => {
+    if (this.openMenuItems && !this.menuElement?.contains(event.target as Node)) {
+      this.closeMenu();
+    }
+  };
+
+  private readonly onDocumentKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      this.closeMenu();
+    }
+  };
+
+  attached() {
+    document.addEventListener('pointerdown', this.onDocumentPointerDown);
+    document.addEventListener('keydown', this.onDocumentKeyDown);
+  }
+
+  detaching() {
+    document.removeEventListener('pointerdown', this.onDocumentPointerDown);
+    document.removeEventListener('keydown', this.onDocumentKeyDown);
+  }
+
+  openMenu(which: 'master' | 'detail', event: MouseEvent) {
+    const pointerX = event.clientX;
+    const pointerY = event.clientY;
+    this.menuPositioned = false;
+    this.openMenuItems = which === 'master' ? this.masterAddMenuItems : this.detailAddMenuItems;
+    requestAnimationFrame(() => this.positionMenu(pointerX, pointerY));
+  }
+
+  private positionMenu(pointerX: number, pointerY: number) {
+    const menu = this.menuElement;
+    if (!this.openMenuItems || !menu) return;
+
+    const margin = SummaryListView.menuEdgeMargin;
+    const { width, height } = menu.getBoundingClientRect();
+    const frameWidth = window.innerWidth;
+    const frameHeight = window.innerHeight;
+
+    let x = pointerX + width > frameWidth ? pointerX - width : pointerX;
+    let y = pointerY + height > frameHeight ? pointerY - height : pointerY;
+
+    x = Math.min(Math.max(x, margin), frameWidth - width - margin);
+    y = Math.min(Math.max(y, margin), frameHeight - height - margin);
+
+    menu.style.left = `${x}px`;
+    menu.style.top = `${y}px`;
+    this.menuPositioned = true;
+  }
+
+  run(item: ContextMenuItem) {
+    this.closeMenu();
+    item.action();
+  }
+
+  closeMenu() {
+    this.openMenuItems = null;
+  }
 
   binding() {
     if (!this.selected && this.lists.length > 0) {

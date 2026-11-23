@@ -18,7 +18,8 @@
       <div class="empty-state" if.bind="!lists.length">No summary lists.</div>
     </div>
     <div class="master-controls">
-      <button class="icon-button add-button" title="Add" aria-label="Add">
+      <button class="icon-button add-button" title="Add" aria-label="Add"
+              contextmenu.trigger:prevent="openMenu('master', $event)">
         <i class="ti ti-plus"></i>
       </button>
       <button class="icon-button trash-button" title="Delete" aria-label="Delete"
@@ -38,7 +39,8 @@
       <div class="empty-state" else>Select a list to view its summaries.</div>
     </div>
     <div class="detail-controls">
-      <button class="icon-button add-button" title="Add" aria-label="Add">
+      <button class="icon-button add-button" title="Add" aria-label="Add"
+              contextmenu.trigger:prevent="openMenu('detail', $event)">
         <i class="ti ti-plus"></i>
       </button>
       <button class="icon-button trash-button" title="Delete" aria-label="Delete"
@@ -46,5 +48,12 @@
               click.trigger="deleteSelectedItems()">
         <i class="ti ti-trash"></i>
       </button>
+    </div>
+    <div class="context-menu" role="menu" ref="menuElement"
+         if.bind="openMenuItems"
+         measuring.class="!menuPositioned">
+      <div class="context-menu-item" role="menuitem"
+           repeat.for="item of openMenuItems"
+           click.trigger="run(item)">${item.label}</div>
     </div>
 </div>

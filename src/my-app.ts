@@ -1,5 +1,3 @@
-import type { EditableLabel } from './components/editable-label';
-
 /**
  * Manual test bench for `<editable-label>`.
  *

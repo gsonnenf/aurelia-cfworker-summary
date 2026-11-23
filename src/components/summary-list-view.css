@@ -196,6 +196,35 @@
 }
 
 /****************************************************************************
+ *                               Context menu                               *
+ ***************************************************************************/
+
+.context-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 160px;
+  padding: 4px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+}
+
+.context-menu.measuring {
+  visibility: hidden;
+}
+
+.context-menu-item {
+  padding: 6px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.context-menu-item:hover {
+  background: var(--accent-surface);
+}
+
+/****************************************************************************
  *                                  Shared                                  *
  ***************************************************************************/
 
