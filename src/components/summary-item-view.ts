@@ -5,6 +5,10 @@ import { EditableLabel } from './editable-label';
 
 export class SummaryItemView {
   @bindable summary!: SummaryItem;
+  @bindable canMoveUp = false;
+  @bindable canMoveDown = false;
+  @bindable moveUp?: () => void;
+  @bindable moveDown?: () => void;
 
   /** Set by `view-model.ref` in the template, so the edit button can drive it. */
   contentLabel!: EditableLabel;

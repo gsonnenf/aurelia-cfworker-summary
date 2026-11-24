@@ -1,14 +1,13 @@
 /****************************************************************************
  *                                  Layout                                  *
  *                                                                          *
- *  A 2x2 grid rather than two independent panes: the shared rows are what   *
- *  make both toolbars sit on one baseline, whatever either list contains.   *
- *  Named areas let the markup stay grouped by pane instead of being         *
- *  ordered to suit the grid.                                               *
+ *  Two panes side by side, each a column: its list fills the space and its *
+ *  toolbar sits at the bottom. Both toolbars share padding and button      *
+ *  sizes, so they line up across the panes.                                *
  ***************************************************************************/
 
 .summary-list-container {
-  /* Quadrant edges: the outer border and the two internal dividers.
+  /* The outer border and the pane divider.
      Declared once and inherited by every child, so they cannot drift. */
   --grid-border-color: #888;
 
@@ -16,14 +15,7 @@
   --accent-color: #1976d2;
   --accent-surface: #e3f0fb;
 
-  display: grid;
-
-  /* Areas with their track sizes inline, columns after the slash, so the
-     2x2 shape is readable in one place. */
-  grid-template:
-    "master-list     detail-list    " 1fr
-    "master-controls detail-controls" auto
-    / 260px 1fr;
+  display: flex;
   border: 1px solid var(--grid-border-color);
   border-radius: 4px;
   overflow: hidden;
@@ -32,22 +24,38 @@
   min-height: 0;
 }
 
+.master-pane,
+.detail-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.master-pane {
+  flex: 0 0 260px;
+  border-right: 1px solid var(--grid-border-color);
+}
+
+.detail-pane {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 /****************************************************************************
  *                        Master pane — list of lists                       *
  ***************************************************************************/
 
-/* min-width/min-height 0: a grid item defaults to min-content, which would
-   let a long list push the row past its track and break toolbar pinning. */
+/* min-height 0: a flex item defaults to its content height, which would let
+   a long list push the toolbar out of the pane instead of scrolling. */
 .master-list {
-  grid-area: master-list;
+  flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
   overflow-y: auto;
 
-  /* Keeps the rows off the quadrant's edges: the row padding is internal, so
+  /* Keeps the rows off the pane's edges: the row padding is internal, so
      without this the rows and their separators run into the border. */
   padding: 6px;
-  border-right: 1px solid var(--grid-border-color);
 }
 
 .master-row {
@@ -105,7 +113,7 @@
  ***************************************************************************/
 
 .detail-list {
-  grid-area: detail-list;
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -132,7 +140,7 @@
 /****************************************************************************
  *                               Pane toolbars                              *
  *                                                                          *
- *  Both quadrants in row 2 share every rule, so each selector below uses   *
+ *  Both toolbars share every rule, so each selector below uses             *
  *  :is(.master-controls, .detail-controls). That matches one class, so the  *
  *  specificity is identical to naming either pane directly — which these   *
  *  rules depend on, since they also override the global `.icon-button`     *
@@ -146,15 +154,6 @@
   gap: 9px;
   padding: 6px 10px;
   border-top: 1px solid var(--grid-border-color);
-}
-
-.master-controls {
-  grid-area: master-controls;
-  border-right: 1px solid var(--grid-border-color);
-}
-
-.detail-controls {
-  grid-area: detail-controls;
 }
 
 /* Base colour first: the per-button colours below tie with it on
@@ -193,35 +192,6 @@
 
 :is(.master-controls, .detail-controls) .icon-button:disabled:hover {
   background: none;
-}
-
-/****************************************************************************
- *                               Context menu                               *
- ***************************************************************************/
-
-.context-menu {
-  position: fixed;
-  z-index: 1000;
-  min-width: 160px;
-  padding: 4px 0;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background: #fff;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
-}
-
-.context-menu.measuring {
-  visibility: hidden;
-}
-
-.context-menu-item {
-  padding: 6px 12px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.context-menu-item:hover {
-  background: var(--accent-surface);
 }
 
 /****************************************************************************

@@ -1,9 +1,16 @@
-import type { Meta, StoryObj } from '@aurelia/storybook';
+import { defineAureliaStory, type Meta, type StoryObj } from '@aurelia/storybook';
 import { Registration } from 'aurelia';
 import { SummaryListView } from '../components/summary-list-view';
-import { SummaryListMocks, SummaryListScrollTestMocks } from './summary-list-view.mock';
+import { SummaryList } from '../models/SummaryList';
+import {
+  createSummaryListMocks,
+  createSummaryListReorderMocks,
+  createSummaryListScrollTestMocks,
+} from './summary-list-view.mock';
 import { IUiMessageDisplay } from '../contracts/ui/IDisplayMessage';
 import { DisplayMessageSw } from '../services/ui/DisplayMessageSw';
+import { IUiContextMenu } from '../contracts/ui/IContextMenu';
+import { ContextMenuPopover } from '../services/ui/ContextMenuPopover';
 
 
 const meta: Meta<SummaryListView> = {
@@ -11,7 +18,10 @@ const meta: Meta<SummaryListView> = {
   component: SummaryListView,
   parameters: {
     aurelia: {
-      register: [Registration.singleton(IUiMessageDisplay, DisplayMessageSw)],
+      register: [
+        Registration.singleton(IUiMessageDisplay, DisplayMessageSw),
+        Registration.singleton(IUiContextMenu, ContextMenuPopover),
+      ],
     },
   },
 };
@@ -20,10 +30,20 @@ export default meta;
 
 type Story = StoryObj<SummaryListView>;
 
+/**
+ * Builds the lists inside `render` so they never pass through Storybook's
+ * args. Aurelia attaches circular `$observers` to bound objects, and
+ * Storybook JSON-serializes args on hot reload, which throws on the cycle.
+ */
+const withLists = (createLists: () => SummaryList[]): Story['render'] => () =>
+  defineAureliaStory({
+    template: '<summary-list-view lists.bind="lists"></summary-list-view>',
+    props: { lists: createLists() },
+    register: [SummaryListView],
+  });
+
 export const Default: Story = {
-  args: {
-    lists: SummaryListMocks,
-  },
+  render: withLists(createSummaryListMocks),
 };
 
 export const Empty: Story = {
@@ -33,7 +53,9 @@ export const Empty: Story = {
 };
 
 export const ScrollTest: Story = {
-  args: {
-    lists: SummaryListScrollTestMocks,
-  },
+  render: withLists(createSummaryListScrollTestMocks),
+};
+
+export const ReorderTest: Story = {
+  render: withLists(createSummaryListReorderMocks),
 };

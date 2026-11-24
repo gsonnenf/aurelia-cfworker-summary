@@ -1,0 +1,6 @@
+<div class="context-menu" popover="auto" role="menu" ref="popoverElement"
+     measuring.class="!positioned">
+  <button class="context-menu-item" type="button" role="menuitem"
+          repeat.for="item of items"
+          click.trigger="choose(item)">${item.displayName}</button>
+</div>

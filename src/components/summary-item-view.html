@@ -8,11 +8,21 @@
     <span class="summary-order">${summary.order}</span>
   </div>
   <div class="button-group">
-    <button class="icon-button edit-button" title="Edit" aria-label="Edit" click.trigger="contentLabel.startEdit()" disabled.bind="contentLabel.editing">
-      <i class="ti ti-pencil-minus"></i>
-    </button>
-    <button class="icon-button provenance-button" title="History" aria-label="History">
-      <i class="ti ti-history"></i>
-    </button>
+    <div class="action-buttons">
+      <button class="icon-button edit-button" title="Edit" aria-label="Edit" click.trigger="contentLabel.startEdit()" disabled.bind="contentLabel.editing">
+        <i class="ti ti-pencil-minus"></i>
+      </button>
+      <button class="icon-button provenance-button" title="History" aria-label="History">
+        <i class="ti ti-history"></i>
+      </button>
+    </div>
+    <div class="order-buttons">
+      <button class="icon-button move-up-button" title="Move up" aria-label="Move up" click.trigger:stop="moveUp?.()" disabled.bind="!canMoveUp">
+        <i class="ti ti-chevron-compact-up"></i>
+      </button>
+      <button class="icon-button move-down-button" title="Move down" aria-label="Move down" click.trigger:stop="moveDown?.()" disabled.bind="!canMoveDown">
+        <i class="ti ti-chevron-compact-down"></i>
+      </button>
+    </div>
   </div>
 </div>

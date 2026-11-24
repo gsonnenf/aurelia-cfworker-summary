@@ -2,11 +2,8 @@ import { bindable, resolve } from 'aurelia';
 import { SummaryList } from '../models/SummaryList';
 import { SummaryItem } from '../models/SummaryItem';
 import { DisplayType, IUiMessageDisplay } from '../contracts/ui/IDisplayMessage';
-
-interface ContextMenuItem {
-  label: string;
-  action: () => void;
-}
+import { IUiContextMenu } from '../contracts/ui/IContextMenu';
+import type { ContextMenuItem } from '../contracts/ui/IContextMenu';
 
 
 export class SummaryListView {
@@ -23,79 +20,109 @@ export class SummaryListView {
   @bindable selectedItems: SummaryItem[] = [];
 
   private readonly messageDisplay = resolve(IUiMessageDisplay);
+  private readonly contextMenu = resolve(IUiContextMenu);
 
   readonly masterAddMenuItems: ContextMenuItem[] = [
-    { label: 'Placeholder 1', action: () => this.messageDisplay.displayMessage('List add: Placeholder 1', DisplayType.Info) },
-    { label: 'Placeholder 2', action: () => this.messageDisplay.displayMessage('List add: Placeholder 2', DisplayType.Info) },
+    { displayName: 'Add Above', callback: () => this.addList('above') },
+    { displayName: 'Add Below', callback: () => this.addList('below') },
   ];
+
+  /** Right-click on a list row: selects that list, then opens the list menu there. */
+  openListMenu(list: SummaryList, event: MouseEvent) {
+    this.selected = list;
+    this.contextMenu.show({ items: this.masterAddMenuItems, x: event.clientX, y: event.clientY }, this);
+  }
+
+  /**
+   * Inserts a new, empty list above or below the selected one. With nothing
+   * selected, "above" means the top and "below" the end. The new list becomes
+   * the selection.
+   */
+  addList(where: 'above' | 'below') {
+    const selectedIndex = this.selected ? this.lists.indexOf(this.selected) : -1;
+    let index: number;
+    if (selectedIndex === -1) {
+      index = where === 'above' ? 0 : this.lists.length;
+    } else {
+      index = where === 'above' ? selectedIndex : selectedIndex + 1;
+    }
+
+    const list = new SummaryList(crypto.randomUUID(), new Date(), '<Insert Label Here>');
+    this.lists.splice(index, 0, list);
+    this.selected = list;
+  }
 
   readonly detailAddMenuItems: ContextMenuItem[] = [
-    { label: 'Placeholder 1', action: () => this.messageDisplay.displayMessage('Item add: Placeholder 1', DisplayType.Info) },
-    { label: 'Placeholder 2', action: () => this.messageDisplay.displayMessage('Item add: Placeholder 2', DisplayType.Info) },
+    { displayName: 'Add Above', callback: () => this.addItem('above') },
+    { displayName: 'Add Below', callback: () => this.addItem('below') },
   ];
 
-  openMenuItems: ContextMenuItem[] | null = null;
-  menuPositioned = false;
-  menuElement?: HTMLElement;
-  private static readonly menuEdgeMargin = 4;
-
-  private readonly onDocumentPointerDown = (event: PointerEvent) => {
-    if (this.openMenuItems && !this.menuElement?.contains(event.target as Node)) {
-      this.closeMenu();
+  /**
+   * Right-click on a summary item: selects it unless it is already part of the
+   * selection (so a multi-selection survives), then opens the item menu there.
+   */
+  openItemMenu(item: SummaryItem, event: MouseEvent) {
+    if (!this.selectedItems.includes(item)) {
+      this.selectedItems = [item];
     }
-  };
+    this.contextMenu.show({ items: this.detailAddMenuItems, x: event.clientX, y: event.clientY }, this);
+  }
 
-  private readonly onDocumentKeyDown = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') {
-      this.closeMenu();
+  /**
+   * Inserts an empty summary item next to the selection: above the topmost
+   * selected item or below the bottommost. With nothing selected, "above"
+   * means the top of the list and "below" the end. The new item becomes the
+   * selection, and `order` is renumbered to match array position.
+   */
+  addItem(where: 'above' | 'below') {
+    if (!this.selected) {
+      this.messageDisplay.displayMessage("No list selected", DisplayType.Warning);
+      return;
     }
-  };
+    const summaries = this.selected.summaries;
+    const selectedIndices = this.selectedItems
+      .map(item => summaries.indexOf(item))
+      .filter(index => index !== -1);
 
-  attached() {
-    document.addEventListener('pointerdown', this.onDocumentPointerDown);
-    document.addEventListener('keydown', this.onDocumentKeyDown);
+    let index: number;
+    if (selectedIndices.length === 0) {
+      index = where === 'above' ? 0 : summaries.length;
+    } else {
+      index = where === 'above' ? Math.min(...selectedIndices) : Math.max(...selectedIndices) + 1;
+    }
+
+    const item = new SummaryItem(crypto.randomUUID(), index, '<Insert Message Here>', '<Insert Summary Here>');
+    summaries.splice(index, 0, item);
+    summaries.forEach((summary, position) => summary.order = position);
+    this.selectedItems = [item];
   }
 
-  detaching() {
-    document.removeEventListener('pointerdown', this.onDocumentPointerDown);
-    document.removeEventListener('keydown', this.onDocumentKeyDown);
+  moveItem(item: SummaryItem, offset: -1 | 1) {
+    if (!this.selected) return;
+    const summaries = this.selected.summaries;
+    const index = summaries.indexOf(item);
+    const target = index + offset;
+    if (index === -1 || target < 0 || target >= summaries.length) return;
+    summaries.splice(index, 1);
+    summaries.splice(target, 0, item);
+    summaries.forEach((summary, position) => summary.order = position);
+    this.selectedItems = [item];
   }
 
-  openMenu(which: 'master' | 'detail', event: MouseEvent) {
-    const pointerX = event.clientX;
-    const pointerY = event.clientY;
-    this.menuPositioned = false;
-    this.openMenuItems = which === 'master' ? this.masterAddMenuItems : this.detailAddMenuItems;
-    requestAnimationFrame(() => this.positionMenu(pointerX, pointerY));
+  onMasterKeydown(event: KeyboardEvent) {
+    if (event.key !== 'Delete') return;
+    const target = event.target as HTMLElement;
+    if (target.closest('input, textarea, [contenteditable]')) return;
+    if (!this.selected) return;
+    void this.deleteSelected();
   }
 
-  private positionMenu(pointerX: number, pointerY: number) {
-    const menu = this.menuElement;
-    if (!this.openMenuItems || !menu) return;
-
-    const margin = SummaryListView.menuEdgeMargin;
-    const { width, height } = menu.getBoundingClientRect();
-    const frameWidth = window.innerWidth;
-    const frameHeight = window.innerHeight;
-
-    let x = pointerX + width > frameWidth ? pointerX - width : pointerX;
-    let y = pointerY + height > frameHeight ? pointerY - height : pointerY;
-
-    x = Math.min(Math.max(x, margin), frameWidth - width - margin);
-    y = Math.min(Math.max(y, margin), frameHeight - height - margin);
-
-    menu.style.left = `${x}px`;
-    menu.style.top = `${y}px`;
-    this.menuPositioned = true;
-  }
-
-  run(item: ContextMenuItem) {
-    this.closeMenu();
-    item.action();
-  }
-
-  closeMenu() {
-    this.openMenuItems = null;
+  onDetailKeydown(event: KeyboardEvent) {
+    if (event.key !== 'Delete') return;
+    const target = event.target as HTMLElement;
+    if (target.closest('input, textarea, [contenteditable]')) return;
+    if (this.selectedItems.length === 0) return;
+    void this.deleteSelectedItems();
   }
 
   binding() {

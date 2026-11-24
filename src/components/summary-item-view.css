@@ -1,3 +1,8 @@
+@font-face {
+  font-family: "tabler-icons-300";
+  src: url("@tabler/icons-webfont/dist/fonts/tabler-icons-300.woff2") format("woff2");
+}
+
 .summary-item-container {
   display: flex;
   flex-direction: row;
@@ -42,7 +47,7 @@
 
 .button-group {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 5px;
@@ -50,6 +55,15 @@
   padding-left: 10px;
   border-left: 1px solid #ccc;
   align-self: stretch;
+}
+
+.action-buttons,
+.order-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 
 .icon-button {
@@ -63,9 +77,35 @@
   line-height: 1;
 }
 
+.order-buttons {
+  gap: 0;
+}
+
+.order-buttons .icon-button {
+  padding: 5px 2px;
+}
+
+.order-buttons .icon-button i {
+  font-family: "tabler-icons-300", sans-serif !important;
+  font-size: 26px;
+  transform: scaleY(1.5);
+}
+
 .icon-button:hover {
   background: #f0f0f0;
 }
 
 .edit-button       { color: #1976d2; }
 .provenance-button { color: #6a1b9a; }
+
+.move-up-button,
+.move-down-button  { color: #555; }
+
+.icon-button:disabled {
+  color: #bbb;
+  cursor: default;
+}
+
+.icon-button:disabled:hover {
+  background: none;
+}
