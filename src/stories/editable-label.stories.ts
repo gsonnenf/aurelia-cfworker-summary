@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@aurelia/storybook';
-import { EditableLabel } from '../components/editable-label';
+import { EditableLabel } from '../components/lib/editable-label/editable-label';
 import {
   EditableLabelBasicMock,
   EditableLabelButtonsMock,

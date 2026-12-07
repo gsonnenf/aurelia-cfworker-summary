@@ -1,6 +1,6 @@
 import { createFixture } from '@aurelia/testing';
 import { assert, describe, it } from 'vitest';
-import { EditableLabel } from '../src/components/editable-label';
+import { EditableLabel } from '../src/components/lib/editable-label/editable-label';
 
 /**
  * Black-box tests: every interaction goes through real DOM events and every

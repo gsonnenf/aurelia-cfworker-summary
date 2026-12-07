@@ -1,0 +1,15 @@
+.provenance-container {
+  height: 100%;
+  overflow: auto;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.provenance-content {
+  display: block;
+}
+
+.provenance-container .empty-state {
+  color: #888;
+  font-style: italic;
+}

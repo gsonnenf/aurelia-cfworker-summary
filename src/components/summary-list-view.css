@@ -1,9 +1,9 @@
 /****************************************************************************
  *                                  Layout                                  *
  *                                                                          *
- *  Two panes side by side, each a column: its list fills the space and its *
- *  toolbar sits at the bottom. Both toolbars share padding and button      *
- *  sizes, so they line up across the panes.                                *
+ *  Three panes side by side (master, detail, history), each a column: its  *
+ *  list fills the space and its toolbar sits at the bottom. The toolbars   *
+ *  share padding and button sizes, so they line up across the panes.       *
  ***************************************************************************/
 
 .summary-list-container {
@@ -24,6 +24,7 @@
   min-height: 0;
 }
 
+.history-pane,
 .master-pane,
 .detail-pane {
   display: flex;
@@ -31,14 +32,51 @@
   min-height: 0;
 }
 
+.history-pane {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.history-pane > summary-provenance-view {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
 .master-pane {
   flex: 0 0 260px;
-  border-right: 1px solid var(--grid-border-color);
 }
 
 .detail-pane {
-  flex: 1 1 auto;
-  min-width: 0;
+  flex: 0 0 600px;
+}
+
+.pane-splitter {
+  flex: 0 0 16px;
+  display: flex;
+  justify-content: flex-end;
+  background: #fff;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.pane-splitter > span {
+  width: 13px;
+  background: #c8c8c8;
+}
+
+.master-splitter > span {
+  background: #8a94a6;
+}
+
+.detail-splitter > span {
+  background: #7aa2d6;
+}
+
+.pane-splitter:hover > span,
+.pane-splitter:focus-visible > span {
+  background: var(--accent-color);
 }
 
 /****************************************************************************

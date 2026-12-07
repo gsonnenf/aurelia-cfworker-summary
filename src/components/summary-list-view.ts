@@ -19,6 +19,11 @@ export class SummaryListView {
    */
   @bindable selectedItems: SummaryItem[] = [];
 
+  /** The most recently clicked selected summary, shown in the history pane. */
+  get activeItem(): SummaryItem | null {
+    return this.selectedItems[this.selectedItems.length - 1] ?? null;
+  }
+
   private readonly messageDisplay = resolve(IUiMessageDisplay);
   private readonly contextMenu = resolve(IUiContextMenu);
 

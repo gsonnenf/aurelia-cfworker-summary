@@ -1,4 +1,4 @@
-import type { EditableLabel } from '../components/editable-label';
+import type { EditableLabel } from '../components/lib/editable-label/editable-label';
 
 /**
  * Story args for `<editable-label>`, one export per example in

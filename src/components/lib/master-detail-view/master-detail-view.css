@@ -1,0 +1,93 @@
+.md {
+  --accent-color: #1976d2;
+
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+
+.md-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #ddd;
+}
+
+.md-detail {
+  flex: 1 1 auto;
+}
+
+.md-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.md-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  min-height: 32px;
+  border-top: 1px solid #ddd;
+}
+
+.md-tab {
+  padding: 6px 12px;
+  cursor: pointer;
+  border-top: 2px solid transparent;
+  outline: none;
+}
+
+.md-tab:focus-visible {
+  background: #eef4fb;
+}
+
+.md-tab[data-selected] {
+  color: var(--accent-color);
+  border-top-color: var(--accent-color);
+}
+
+.md-default-empty {
+  padding: 1rem;
+  color: #888;
+}
+
+.md-default-list {
+  padding: 6px;
+}
+
+.md-default-row {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+}
+
+.md-default-row.selected {
+  color: var(--accent-color);
+  box-shadow: inset 3px 0 0 var(--accent-color);
+}
+
+.md-default-detail {
+  padding: 1rem;
+}
+
+.md-splitter {
+  flex: 0 0 16px;
+  display: flex;
+  justify-content: flex-end;
+  background: #fff;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.md-splitter > span {
+  width: 13px;
+  background: #c8c8c8;
+}
+
+.md-splitter:hover > span,
+.md-splitter:focus-visible > span {
+  background: var(--accent-color);
+}

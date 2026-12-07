@@ -1,6 +1,7 @@
 <import from="@tabler/icons-webfont/dist/tabler-icons.min.css"></import>
 <import from="./summary-item-view"></import>
-<import from="./editable-label"></import>
+<import from="./lib/editable-label/editable-label"></import>
+<import from="./summary-provenance-view"></import>
 <div class="summary-list-container">
   <div class="master-pane">
     <div class="master-list" tabindex="0" keydown.trigger="onMasterKeydown($event)">
@@ -31,6 +32,8 @@
       </button>
     </div>
   </div>
+  <ui-splitter class="pane-splitter master-splitter" direction="horizontal"
+               size="260" min="160" max="600"></ui-splitter>
   <div class="detail-pane">
     <div class="detail-list" tabindex="0" keydown.trigger="onDetailKeydown($event)">
       <template if.bind="selected">
@@ -58,5 +61,10 @@
         <i class="ti ti-trash"></i>
       </button>
     </div>
+  </div>
+  <ui-splitter class="pane-splitter detail-splitter" direction="horizontal"
+               size="600" min="120" max="1600"></ui-splitter>
+  <div class="history-pane">
+    <summary-provenance-view summary.bind="activeItem"></summary-provenance-view>
   </div>
 </div>

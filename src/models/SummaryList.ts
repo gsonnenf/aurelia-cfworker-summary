@@ -1,3 +1,4 @@
+import { ChatSession } from "./ChatSession";
 import { SummaryItem } from './SummaryItem';
 
 export class SummaryList {
@@ -6,6 +7,7 @@ export class SummaryList {
     public timestamp: Date,
     public label: string,
     public tags: string[] = [],
-    public summaries: SummaryItem[] = []
+    public summaries: SummaryItem[] = [],
+    public ChatSession: ChatSession,
   ) {}
 }

@@ -94,7 +94,7 @@ Double-click the text, type, then press Enter or click away to apply. Escape
 discards the edit. Nothing reaches `title` until the edit is applied.
 
 ```html
-<import from="./components/editable-label"></import>
+<import from="./components/lib/editable-label/editable-label"></import>
 <editable-label value.bind="title"></editable-label>
 ```
 

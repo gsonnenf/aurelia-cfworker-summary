@@ -1,0 +1,29 @@
+<import from="@tabler/icons-webfont/dist/tabler-icons.min.css"></import>
+<div class="chat-session-container">
+  <div class="master-pane">
+    <div class="master-list" tabindex="0">
+      <div class="master-row ${session === selected ? 'active' : ''}"
+           repeat.for="session of sessions"
+           click.trigger="select(session)">
+        <span class="master-label">${session.shortDescription}</span>
+        <div class="master-meta">
+          <span>${session.lastMessageTime.toLocaleDateString()}</span>
+          <span>${session.chatItemList.length} messages</span>
+        </div>
+      </div>
+      <div class="empty-state" if.bind="!sessions.length">No chat sessions.</div>
+    </div>
+    <div class="master-controls">
+      <button class="icon-button add-button" title="Add" aria-label="Add">
+        <i class="ti ti-plus"></i>
+      </button>
+      <button class="icon-button trash-button" title="Delete" aria-label="Delete"
+              disabled.bind="!selected">
+        <i class="ti ti-trash"></i>
+      </button>
+    </div>
+  </div>
+  <ui-splitter class="pane-splitter master-splitter" direction="horizontal"
+               size="260" min="160" max="600"></ui-splitter>
+  <div class="detail-pane"></div>
+</div>

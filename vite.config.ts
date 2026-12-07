@@ -19,6 +19,6 @@ export default defineConfig({
     nodePolyfills(),
   ],
    optimizeDeps: {  
-    exclude: ['@aurelia/storybook', '@aurelia/runtime-html'] 
+    exclude: ['@aurelia/storybook', '@aurelia/runtime-html']
   }
 });

@@ -8,8 +8,18 @@ export const createSummaryListMocks = (): SummaryList[] => [
     'Summarizer configuration',
     ['config', 'onboarding'],
     [
-      new SummaryItem('s1', 1, 'How do I configure the summarizer?', 'User asked how to configure the summarizer; pointed at the worker settings.'),
-      new SummaryItem('s2', 2, 'Where do the defaults live?', 'Defaults live in the worker environment bindings, overridable per request.'),
+      new SummaryItem('s1', 1,
+        'Asks where the summarizer\'s settings are configured.',
+        'Hi all, I\'ve just been handed the summarizer service and I\'m trying to get it '
+        + 'running locally. The README says to "configure the summarizer" but doesn\'t say '
+        + 'where. Is there a config file I should be editing, or does it all come from '
+        + 'environment variables? I\'d rather not guess and break something on day one.'),
+      new SummaryItem('s2', 2,
+        'Defaults are worker environment bindings, overridable per request.',
+        'Following up on my own question: I found it. The defaults are set as environment '
+        + 'bindings on the worker (model name, max length, temperature), and any of them '
+        + 'can be overridden by passing an options object with the request. There is no '
+        + 'separate config file, so the README is just out of date. I\'ll open a PR to fix it.'),
     ]
   ),
   new SummaryList(
@@ -18,7 +28,12 @@ export const createSummaryListMocks = (): SummaryList[] => [
     'Layout questions',
     ['css'],
     [
-      new SummaryItem('s3', 1, 'Flexbox or grid?', 'Use flexbox when content drives layout in one direction, grid when layout drives placement.'),
+      new SummaryItem('s3', 1,
+        'Use flexbox when content drives the layout, grid when the layout drives placement.',
+        'Quick one for the front-end folks: for the new settings page, should I build the '
+        + 'two-column form with flexbox or CSS grid? My instinct is flexbox because that\'s '
+        + 'what the rest of the app uses, but a colleague said grid is the "right" tool for '
+        + 'anything two-dimensional. The labels vary a lot in length, if that matters.'),
     ]
   ),
   new SummaryList(
@@ -34,8 +49,14 @@ export const createSummaryListMocks = (): SummaryList[] => [
     'Caching strategy',
     ['performance', 'caching'],
     [
-      new SummaryItem('s4', 1, 'Why is the second request still slow?', 'Repeat requests were not reusing any prepared context.'),
-      new SummaryItem('s5', 2, 'What did the team decide about caching?',
+      new SummaryItem('s4', 1,
+        'Repeat requests are slow because no prepared context is reused.',
+        'Has anyone else noticed that asking for a summary of the same conversation twice '
+        + 'takes almost exactly as long the second time? I expected the second call to be '
+        + 'near-instant. I timed it a few times and it\'s consistently around four seconds '
+        + 'either way, so I don\'t think anything is being cached at all.'),
+      new SummaryItem('s5', 2,
+        'Cache the preparation stage, keyed on conversation id plus revision, in a shared store.',
         'The team spent most of the session working through how the summarizer should '
         + 'cache intermediate results, and the conversation ranged much further than the '
         + 'original question about response times. The starting complaint was that a '
@@ -76,7 +97,12 @@ export const createSummaryListMocks = (): SummaryList[] => [
         + 'the simple version is measured in production. The session closed with agreement '
         + 'that the first implementation should be deliberately unclever, so the numbers '
         + 'it produces can be trusted as a baseline for whatever replaces it.'),
-      new SummaryItem('s6', 3, 'What was left for later?', 'Cache warming and partial reuse were both deferred until there is usage data.'),
+      new SummaryItem('s6', 3,
+        'Cache warming and partial reuse are deferred until there is usage data.',
+        'To close the loop on what we didn\'t do: we\'re not warming the cache ahead of '
+        + 'requests yet, and we\'re not trying to extend a cached context when a new '
+        + 'message is appended. Both are probably worth it eventually, but we want real '
+        + 'hit-rate numbers from the simple version before we decide which one to tackle.'),
     ]
   ),
 ];
@@ -93,8 +119,11 @@ export const createSummaryListScrollTestMocks = (): SummaryList[] => Array.from(
       return new SummaryItem(
         `scroll-l${listNumber}-s${itemNumber}`,
         itemNumber,
-        `${listNumber}.${itemNumber} What causes the summary to repeat?`,
-        `${listNumber}.${itemNumber} Repeated summary content used to pad the list for scroll testing.`
+        `${listNumber}.${itemNumber} Asks why the summary repeats itself.`,
+        `${listNumber}.${itemNumber} I keep seeing the same sentence come back two or three `
+        + 'times in one summary, especially on longer threads. Is that a known issue, or '
+        + 'is something wrong with how I\'m sending the messages in? This message is '
+        + 'repeated to pad the list for scroll testing.'
       );
     })
   );
@@ -107,10 +136,10 @@ export const createSummaryListReorderMocks = (): SummaryList[] => [
     'Reorder test',
     ['reorder'],
     [
-      new SummaryItem('reorder-s1', 0, 'First', 'THIS IS THE FIRST ELEMENT'),
-      new SummaryItem('reorder-s2', 1, 'Element 2', 'ELEMENT 2'),
-      new SummaryItem('reorder-s3', 2, 'Element 3', 'ELEMENT 3'),
-      new SummaryItem('reorder-s4', 3, 'Last', 'THIS IS THE LAST ELEMENT'),
+      new SummaryItem('reorder-s1', 0, 'THIS IS THE FIRST ELEMENT', 'This is the message behind the first element.'),
+      new SummaryItem('reorder-s2', 1, 'ELEMENT 2', 'This is the message behind element 2.'),
+      new SummaryItem('reorder-s3', 2, 'ELEMENT 3', 'This is the message behind element 3.'),
+      new SummaryItem('reorder-s4', 3, 'THIS IS THE LAST ELEMENT', 'This is the message behind the last element.'),
     ]
   ),
 ];

@@ -1,5 +1,6 @@
 import { defineAureliaStory, type Meta, type StoryObj } from '@aurelia/storybook';
 import { Registration } from 'aurelia';
+import { UiSplitter } from '@aurelia-ui-toolkits/headless';
 import { SummaryListView } from '../components/summary-list-view';
 import { SummaryList } from '../models/SummaryList';
 import {
@@ -19,6 +20,7 @@ const meta: Meta<SummaryListView> = {
   parameters: {
     aurelia: {
       register: [
+        UiSplitter,
         Registration.singleton(IUiMessageDisplay, DisplayMessageSw),
         Registration.singleton(IUiContextMenu, ContextMenuPopover),
       ],
