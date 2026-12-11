@@ -1,5 +1,5 @@
 import { bindable, resolve } from 'aurelia';
-import { SummaryList } from '../models/SummaryList';
+import { SummarySession } from '../models/SummarySession';
 import { SummaryItem } from '../models/SummaryItem';
 import { DisplayType, IUiMessageDisplay } from '../contracts/ui/IDisplayMessage';
 import { IUiContextMenu } from '../contracts/ui/IContextMenu';
@@ -7,8 +7,8 @@ import type { ContextMenuItem } from '../contracts/ui/IContextMenu';
 
 
 export class SummaryListView {
-  @bindable lists: SummaryList[] = [];
-  @bindable selected: SummaryList | null = null;
+  @bindable lists: SummarySession[] = [];
+  @bindable selected: SummarySession | null = null;
 
   /**
    * The selected summaries of the selected list, in click order. Multi-select
@@ -33,7 +33,7 @@ export class SummaryListView {
   ];
 
   /** Right-click on a list row: selects that list, then opens the list menu there. */
-  openListMenu(list: SummaryList, event: MouseEvent) {
+  openListMenu(list: SummarySession, event: MouseEvent) {
     this.selected = list;
     this.contextMenu.show({ items: this.masterAddMenuItems, x: event.clientX, y: event.clientY }, this);
   }
@@ -52,7 +52,8 @@ export class SummaryListView {
       index = where === 'above' ? selectedIndex : selectedIndex + 1;
     }
 
-    const list = new SummaryList(crypto.randomUUID(), new Date(), '<Insert Label Here>');
+    const list = SummarySession.createEmptySummarySession();
+    list.label = '<Insert Label Here>';
     this.lists.splice(index, 0, list);
     this.selected = list;
   }
@@ -136,7 +137,7 @@ export class SummaryListView {
     }
   }
 
-  select(list: SummaryList) {
+  select(list: SummarySession) {
     this.selected = list;
   }
 

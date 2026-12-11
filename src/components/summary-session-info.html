@@ -1,0 +1,63 @@
+<import from="@tabler/icons-webfont/dist/tabler-icons.min.css"></import>
+<div class="summary-session-info">
+  <template if.bind="list">
+    <section class="info-section">
+      <h3 class="info-heading">Details</h3>
+      <label class="info-field">
+        <span class="info-label">Label</span>
+        <input type="text" value.bind="list.label">
+      </label>
+      <label class="info-field">
+        <span class="info-label">Overview</span>
+        <textarea rows="4" value.bind="list.overview"></textarea>
+      </label>
+      <label class="info-field">
+        <span class="info-label">Timestamp</span>
+        <input type="datetime-local" value.bind="timestampText">
+      </label>
+      <div class="info-field">
+        <span class="info-label">Tags</span>
+        <div class="tag-editor">
+          <span class="tag" repeat.for="tag of list.tags">
+            ${tag}
+            <button type="button" class="tag-remove" title="Remove tag" aria-label="Remove tag ${tag}"
+                    click.trigger="removeTag(tag)">
+              <i class="ti ti-x"></i>
+            </button>
+          </span>
+          <input type="text" class="tag-input" placeholder="Add tag…"
+                 value.bind="newTag"
+                 keydown.trigger="onTagKeydown($event)">
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section">
+      <h3 class="info-heading">About</h3>
+      <dl class="info-readonly">
+        <dt>ID</dt>
+        <dd class="mono">${list.id}</dd>
+        <dt>Summary items</dt>
+        <dd>${list.summaries.length}</dd>
+      </dl>
+    </section>
+
+    <section class="info-section">
+      <h3 class="info-heading">Linked chat session</h3>
+      <dl class="info-readonly" if.bind="list.ChatSession">
+        <dt>Description</dt>
+        <dd>${list.ChatSession.shortDescription || '(no description)'}</dd>
+        <dt>ID</dt>
+        <dd class="mono">${list.ChatSession.id}</dd>
+        <dt>Started</dt>
+        <dd>${list.ChatSession.startMessageTime.toLocaleString()}</dd>
+        <dt>Last message</dt>
+        <dd>${list.ChatSession.lastMessageTime.toLocaleString()}</dd>
+        <dt>Chat items</dt>
+        <dd>${list.ChatSession.chatItemList.length}</dd>
+      </dl>
+      <div class="empty-state" else>No linked chat session.</div>
+    </section>
+  </template>
+  <div class="empty-state" else>Select a list to view its details.</div>
+</div>

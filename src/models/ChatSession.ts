@@ -6,7 +6,11 @@ export class ChatSession {
     public startMessageTime: Date,
     public lastMessageTime: Date,
     public shortDescription: string,
-    public longDescription: string,
     public chatItemList: ChatItem[] = [],
   ) {}
+
+  static createEmptyChatSession(): ChatSession {
+    const now = new Date();
+    return new ChatSession(crypto.randomUUID(), now, now, '', []);
+  }
 }

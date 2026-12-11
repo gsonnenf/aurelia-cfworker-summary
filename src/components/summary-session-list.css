@@ -1,7 +1,7 @@
-.ssl {
+.summary-session-list {
+  --grid-border-color: #888;
   --accent-color: #1976d2;
   --accent-surface: #e3f0fb;
-  --grid-border-color: #888;
 
   display: flex;
   flex-direction: column;
@@ -9,7 +9,9 @@
   min-height: 0;
 }
 
-.ssl-list {
+/* min-height 0: a flex item defaults to its content height, which would let
+   a long list push the toolbar out of the pane instead of scrolling. */
+.summary-session-list .master-list {
   flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
@@ -17,29 +19,31 @@
   padding: 6px;
 }
 
-.ssl-row {
+.summary-session-list .master-row {
   padding: 8px 10px;
   border-bottom: 1px solid #eee;
   cursor: pointer;
 }
 
-.ssl-row:hover {
+/* Hover before active: equal specificity, so the later rule wins when a
+   row is both hovered and selected. */
+.summary-session-list .master-row:hover {
   background: #f0f0f0;
 }
 
-.ssl-row.active {
+.summary-session-list .master-row.active {
   background: var(--accent-surface);
   border-left: 3px solid var(--accent-color);
   padding-left: 7px;
 }
 
-.ssl-label {
+.summary-session-list .master-label {
   display: block;
   min-width: 0;
   font-weight: 600;
 }
 
-.ssl-meta {
+.summary-session-list .master-meta {
   display: flex;
   justify-content: space-between;
   gap: 8px;
@@ -48,14 +52,14 @@
   color: #666;
 }
 
-.ssl-tag-group {
+.summary-session-list .tag-group {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   margin-top: 5px;
 }
 
-.ssl-tag {
+.summary-session-list .tag {
   padding: 1px 6px;
   border-radius: 10px;
   background: #ededed;
@@ -63,13 +67,7 @@
   font-size: 11px;
 }
 
-.ssl-empty {
-  padding: 10px;
-  color: #888;
-  font-style: italic;
-}
-
-.ssl-controls {
+.summary-session-list .master-controls {
   display: flex;
   justify-content: flex-end;
   gap: 9px;
@@ -77,23 +75,23 @@
   border-top: 1px solid var(--grid-border-color);
 }
 
-.ssl-controls .icon-button {
+.summary-session-list .master-controls .icon-button {
   color: #444;
 }
 
-.ssl-controls .ssl-add {
+.summary-session-list .master-controls .add-button {
   color: var(--accent-color);
 }
 
-.ssl-controls .ssl-trash {
+.summary-session-list .master-controls .trash-button {
   color: #c62828;
 }
 
-.ssl-controls :is(.ssl-add, .ssl-trash) {
+.summary-session-list .master-controls :is(.add-button, .trash-button) {
   position: relative;
 }
 
-.ssl-controls :is(.ssl-add, .ssl-trash)::before {
+.summary-session-list .master-controls :is(.add-button, .trash-button)::before {
   content: '';
   position: absolute;
   left: -5px;
@@ -102,11 +100,17 @@
   border-left: 1px solid #ccc;
 }
 
-.ssl-controls .icon-button:disabled {
+.summary-session-list .master-controls .icon-button:disabled {
   color: #bbb;
   cursor: default;
 }
 
-.ssl-controls .icon-button:disabled:hover {
+.summary-session-list .master-controls .icon-button:disabled:hover {
   background: none;
+}
+
+.summary-session-list .empty-state {
+  padding: 10px;
+  color: #888;
+  font-style: italic;
 }

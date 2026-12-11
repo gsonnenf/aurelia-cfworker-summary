@@ -1,13 +1,16 @@
 import { SummaryItem } from '../models/SummaryItem';
-import { SummaryList } from '../models/SummaryList';
+import { SummarySession } from '../models/SummarySession';
 
-export const createSummaryListMocks = (): SummaryList[] => [
-  new SummaryList(
-    'l1',
-    new Date('2026-09-12T10:15:00Z'),
-    'Summarizer configuration',
-    ['config', 'onboarding'],
-    [
+const summaryList = (overrides: Partial<SummarySession>): SummarySession =>
+  Object.assign(SummarySession.createEmptySummarySession(), overrides);
+
+export const createSummaryListMocks = (): SummarySession[] => [
+  summaryList({
+    id: 'l1',
+    timestamp: new Date('2026-09-12T10:15:00Z'),
+    label: 'Summarizer configuration',
+    tags: ['config', 'onboarding'],
+    summaries: [
       new SummaryItem('s1', 1,
         'Asks where the summarizer\'s settings are configured.',
         'Hi all, I\'ve just been handed the summarizer service and I\'m trying to get it '
@@ -20,35 +23,33 @@ export const createSummaryListMocks = (): SummaryList[] => [
         + 'bindings on the worker (model name, max length, temperature), and any of them '
         + 'can be overridden by passing an options object with the request. There is no '
         + 'separate config file, so the README is just out of date. I\'ll open a PR to fix it.'),
-    ]
-  ),
-  new SummaryList(
-    'l2',
-    new Date('2026-09-18T16:40:00Z'),
-    'Layout questions',
-    ['css'],
-    [
+    ],
+  }),
+  summaryList({
+    id: 'l2',
+    timestamp: new Date('2026-09-18T16:40:00Z'),
+    label: 'Layout questions',
+    tags: ['css'],
+    summaries: [
       new SummaryItem('s3', 1,
         'Use flexbox when content drives the layout, grid when the layout drives placement.',
         'Quick one for the front-end folks: for the new settings page, should I build the '
         + 'two-column form with flexbox or CSS grid? My instinct is flexbox because that\'s '
         + 'what the rest of the app uses, but a colleague said grid is the "right" tool for '
         + 'anything two-dimensional. The labels vary a lot in length, if that matters.'),
-    ]
-  ),
-  new SummaryList(
-    'l3',
-    new Date('2026-09-24T09:05:00Z'),
-    'Empty conversation',
-    [],
-    []
-  ),
-  new SummaryList(
-    'l4',
-    new Date('2026-09-26T14:20:00Z'),
-    'Caching strategy',
-    ['performance', 'caching'],
-    [
+    ],
+  }),
+  summaryList({
+    id: 'l3',
+    timestamp: new Date('2026-09-24T09:05:00Z'),
+    label: 'Empty conversation',
+  }),
+  summaryList({
+    id: 'l4',
+    timestamp: new Date('2026-09-26T14:20:00Z'),
+    label: 'Caching strategy',
+    tags: ['performance', 'caching'],
+    summaries: [
       new SummaryItem('s4', 1,
         'Repeat requests are slow because no prepared context is reused.',
         'Has anyone else noticed that asking for a summary of the same conversation twice '
@@ -103,18 +104,18 @@ export const createSummaryListMocks = (): SummaryList[] => [
         + 'requests yet, and we\'re not trying to extend a cached context when a new '
         + 'message is appended. Both are probably worth it eventually, but we want real '
         + 'hit-rate numbers from the simple version before we decide which one to tackle.'),
-    ]
-  ),
+    ],
+  }),
 ];
 
-export const createSummaryListScrollTestMocks = (): SummaryList[] => Array.from({ length: 6 }, (_, listIndex) => {
+export const createSummaryListScrollTestMocks = (): SummarySession[] => Array.from({ length: 6 }, (_, listIndex) => {
   const listNumber = listIndex + 1;
-  return new SummaryList(
-    `scroll-l${listNumber}`,
-    new Date('2026-09-30T11:00:00Z'),
-    `Scroll test list ${listNumber}`,
-    ['scroll'],
-    Array.from({ length: 6 }, (_, itemIndex) => {
+  return summaryList({
+    id: `scroll-l${listNumber}`,
+    timestamp: new Date('2026-09-30T11:00:00Z'),
+    label: `Scroll test list ${listNumber}`,
+    tags: ['scroll'],
+    summaries: Array.from({ length: 6 }, (_, itemIndex) => {
       const itemNumber = itemIndex + 1;
       return new SummaryItem(
         `scroll-l${listNumber}-s${itemNumber}`,
@@ -125,21 +126,21 @@ export const createSummaryListScrollTestMocks = (): SummaryList[] => Array.from(
         + 'is something wrong with how I\'m sending the messages in? This message is '
         + 'repeated to pad the list for scroll testing.'
       );
-    })
-  );
+    }),
+  });
 });
 
-export const createSummaryListReorderMocks = (): SummaryList[] => [
-  new SummaryList(
-    'reorder-l1',
-    new Date('2026-11-24T12:00:00Z'),
-    'Reorder test',
-    ['reorder'],
-    [
+export const createSummaryListReorderMocks = (): SummarySession[] => [
+  summaryList({
+    id: 'reorder-l1',
+    timestamp: new Date('2026-11-24T12:00:00Z'),
+    label: 'Reorder test',
+    tags: ['reorder'],
+    summaries: [
       new SummaryItem('reorder-s1', 0, 'THIS IS THE FIRST ELEMENT', 'This is the message behind the first element.'),
       new SummaryItem('reorder-s2', 1, 'ELEMENT 2', 'This is the message behind element 2.'),
       new SummaryItem('reorder-s3', 2, 'ELEMENT 3', 'This is the message behind element 3.'),
       new SummaryItem('reorder-s4', 3, 'THIS IS THE LAST ELEMENT', 'This is the message behind the last element.'),
-    ]
-  ),
+    ],
+  }),
 ];

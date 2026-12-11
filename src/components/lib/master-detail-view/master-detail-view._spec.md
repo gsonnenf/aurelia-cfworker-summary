@@ -73,11 +73,9 @@ list and current item owned by the layout, and the panes can swap sides.
 - Both definitions sit outside the class, below `MasterDetailView` at the
   bottom of `master-detail-view.ts`, inside a comment banner that marks the
   section as the default views.
-- The class exposes each default as a `PaneOption` through the getters
-  `defaultMasterOption` and `defaultDetailOption`. Each option is created
-  lazily on first read and cached, so a host that always supplies its own
-  lists never builds them, and every read returns the same object so
-  `<ui-tabs>` keeps the default tab selected.
+- A single module-level `defaultOptions` constant, defined below the default
+  views, holds the master and detail default `PaneOption`s. All instances
+  share it; each `<au-compose>` still creates its own view.
 - The layout composes a default through the same `<au-compose>` as a pane
   option, so default and supplied panes share one code path.
 - Their styling lives in `master-detail-view.css`, under class names

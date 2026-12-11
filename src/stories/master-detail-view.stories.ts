@@ -1,6 +1,6 @@
 import { defineAureliaStory, type Meta, type StoryObj } from '@aurelia/storybook';
 import { UiSplitter, UiTab, UiTabs } from '@aurelia-ui-toolkits/headless';
-import { MasterDetailView, type PaneOption } from '../components/lib/master-detail-view/master-detail-view';
+import { MasterDetailView, type MasterDetailPaneOption } from '../components/lib/master-detail-view/master-detail-view';
 import {
   createMockItems,
   MockDetailDescriptionView,
@@ -53,7 +53,7 @@ export const EmptyPanes: Story = {
  * Builds the items and pane options inside `render` so they never pass
  * through Storybook's args, which are JSON-serialized on hot reload.
  */
-const withPanes = (createMasters: () => PaneOption[], createDetails: () => PaneOption[]): Story['render'] => () =>
+const withPanes = (createMasters: () => MasterDetailPaneOption[], createDetails: () => MasterDetailPaneOption[]): Story['render'] => () =>
   defineAureliaStory({
     template: `
       <div style="height: 400px">

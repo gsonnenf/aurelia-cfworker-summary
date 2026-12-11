@@ -1,4 +1,4 @@
-export type ChatItemRole = 'user' | 'assistant' | 'system';
+export type ChatItemRole = 'user' | 'assistant' | 'system' | 'agent';
 
 export class ChatItem {
    constructor(

@@ -1,6 +1,6 @@
 import { bindable, BindingMode, CustomElement, watch } from 'aurelia';
 
-export interface PaneOption {
+export interface MasterDetailPaneOption {
   label: string;
   component: unknown;
 }
@@ -15,10 +15,10 @@ export class MasterDetailView {
   @bindable({ mode: BindingMode.twoWay }) currentItem: unknown;
   
   //Components
-  @bindable masterComponentList: PaneOption[] | null = [];
-  @bindable detailComponentList: PaneOption[] | null = [];
-  @bindable({ mode: BindingMode.twoWay }) masterTab: PaneOption | undefined;
-  @bindable({ mode: BindingMode.twoWay }) detailTab: PaneOption | undefined;
+  @bindable masterComponentList: MasterDetailPaneOption[] | null = [];
+  @bindable detailComponentList: MasterDetailPaneOption[] | null = [];
+  @bindable({ mode: BindingMode.twoWay }) masterTab: MasterDetailPaneOption | undefined;
+  @bindable({ mode: BindingMode.twoWay }) detailTab: MasterDetailPaneOption | undefined;
   
   //Settings
   @bindable hideSingleTabMaster = false;
@@ -27,34 +27,21 @@ export class MasterDetailView {
   @bindable masterMin = 160;
   @bindable masterMax = 600;
 
-  //Default Components
-  private _defaultMasterOption?: PaneOption;
-  private _defaultDetailOption?: PaneOption;
-
-  get defaultMasterOption(): PaneOption {
-    return this._defaultMasterOption ??= { label: '<Default Master View>', component: DefaultMasterView };
-  }
-
-  get defaultDetailOption(): PaneOption {
-    return this._defaultDetailOption ??= { label: '<Default Detail View>', component: DefaultDetailView };
-  }
-
   readonly context: MasterDetailContext = { currentList: null, currentItem: undefined };
 
-  get masterTabs(): PaneOption[] {
-    return this.masterComponentList?.length ? this.masterComponentList : [this.defaultMasterOption];
+  get masterTabs(): MasterDetailPaneOption[] {
+    return this.masterComponentList?.length ? this.masterComponentList : [defaultOptions.master];
   }
-
-  get detailTabs(): PaneOption[] {
-    return this.detailComponentList?.length ? this.detailComponentList : [this.defaultDetailOption];
+  get detailTabs(): MasterDetailPaneOption[] {
+    return this.detailComponentList?.length ? this.detailComponentList : [defaultOptions.detail];
   }
-
   get masterComponent(): unknown {
-    return this.masterComponentList?.length ? this.masterTab?.component : DefaultMasterView;
+    const tabs = this.masterTabs;
+    return (this.masterTab && tabs.includes(this.masterTab) ? this.masterTab : tabs[0]).component;
   }
-
   get detailComponent(): unknown {
-    return this.detailComponentList?.length ? this.detailTab?.component : DefaultDetailView;
+    const tabs = this.detailTabs;
+    return (this.detailTab && tabs.includes(this.detailTab) ? this.detailTab : tabs[0]).component;
   }
 
   binding(): void {
@@ -118,3 +105,8 @@ const DefaultDetailView = CustomElement.define(
     }
   },
 );
+
+const defaultOptions: { master: MasterDetailPaneOption; detail: MasterDetailPaneOption } = {
+  master: { label: '<Default Master View>', component: DefaultMasterView },
+  detail: { label: '<Default Detail View>', component: DefaultDetailView },
+};

@@ -2,7 +2,7 @@ import { defineAureliaStory, type Meta, type StoryObj } from '@aurelia/storybook
 import { Registration } from 'aurelia';
 import { UiSplitter } from '@aurelia-ui-toolkits/headless';
 import { SummaryListView } from '../components/summary-list-view';
-import { SummaryList } from '../models/SummaryList';
+import { SummarySession } from '../models/SummarySession';
 import {
   createSummaryListMocks,
   createSummaryListReorderMocks,
@@ -37,7 +37,7 @@ type Story = StoryObj<SummaryListView>;
  * args. Aurelia attaches circular `$observers` to bound objects, and
  * Storybook JSON-serializes args on hot reload, which throws on the cycle.
  */
-const withLists = (createLists: () => SummaryList[]): Story['render'] => () =>
+const withLists = (createLists: () => SummarySession[]): Story['render'] => () =>
   defineAureliaStory({
     template: '<summary-list-view lists.bind="lists"></summary-list-view>',
     props: { lists: createLists() },

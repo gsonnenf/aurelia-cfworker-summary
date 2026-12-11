@@ -1,0 +1,30 @@
+<import from="@tabler/icons-webfont/dist/tabler-icons.min.css"></import>
+<import from="./summary-item-view"></import>
+<div class="summary-session-items">
+  <div class="detail-list" tabindex="0" keydown.trigger="onDetailKeydown($event)">
+    <template if.bind="list">
+      <summary-item-view repeat.for="summaryItem of list.summaries"
+                         class="summary-item ${selectedItems.includes(summaryItem) ? 'selected' : ''}"
+                         click.trigger="selectItem(summaryItem, $event)"
+                         contextmenu.trigger:prevent="openItemMenu(summaryItem, $event)"
+                         summary.bind="summaryItem"
+                         can-move-up.bind="!$first"
+                         can-move-down.bind="!$last"
+                         move-up.bind="() => moveItem(summaryItem, -1)"
+                         move-down.bind="() => moveItem(summaryItem, 1)"></summary-item-view>
+      <div class="empty-state" if.bind="!list.summaries.length">This list has no summaries.</div>
+    </template>
+    <div class="empty-state" else>Select a list to view its summaries.</div>
+  </div>
+  <div class="detail-controls">
+    <button class="icon-button add-button" title="Add" aria-label="Add"
+            click.trigger="addItem('below')">
+      <i class="ti ti-plus"></i>
+    </button>
+    <button class="icon-button trash-button" title="Delete" aria-label="Delete"
+            disabled.bind="!selectedItems.length"
+            click.trigger="deleteSelectedItems()">
+      <i class="ti ti-trash"></i>
+    </button>
+  </div>
+</div>
