@@ -1,6 +1,6 @@
 import { defineAureliaStory, type Meta, type StoryObj } from '@aurelia/storybook';
 import { Registration } from 'aurelia';
-import { SummarySessionItems } from '../components/summary-session-items';
+import { SummaryItemMaster } from '../components/summary-item-master';
 import { SummarySession } from '../models/SummarySession';
 import {
   createSummaryListMocks,
@@ -11,9 +11,9 @@ import { DisplayMessageSw } from '../services/ui/DisplayMessageSw';
 import { IUiContextMenu } from '../contracts/ui/IContextMenu';
 import { ContextMenuPopover } from '../services/ui/ContextMenuPopover';
 
-const meta: Meta<SummarySessionItems> = {
-  title: 'MasterDetailComponent/SummarySessionItems',
-  component: SummarySessionItems,
+const meta: Meta<SummaryItemMaster> = {
+  title: 'MasterDetailComponent/SummaryItemMaster',
+  component: SummaryItemMaster,
   parameters: {
     aurelia: {
       register: [
@@ -26,7 +26,7 @@ const meta: Meta<SummarySessionItems> = {
 
 export default meta;
 
-type Story = StoryObj<SummarySessionItems>;
+type Story = StoryObj<SummaryItemMaster>;
 
 /**
  * Standalone: the component bound directly through its bindables. The list is
@@ -37,14 +37,14 @@ const standalone = (createList: () => SummarySession | null): Story['render'] =>
   defineAureliaStory({
     template: `
       <div style="height: 500px; width: 600px; border: 1px solid #888">
-        <summary-session-items style="display: block; height: 100%"
-                               list.bind="list"
-                               selected-items.bind="selectedItems"></summary-session-items>
+        <summary-item-master style="display: block; height: 100%"
+                             list.bind="list"
+                             selected-items.bind="selectedItems"></summary-item-master>
       </div>
       <p>Selected items: \${selectedItems.length}</p>
     `,
     props: { list: createList(), selectedItems: [] },
-    register: [SummarySessionItems],
+    register: [SummaryItemMaster],
   });
 
 export const Default: Story = {
@@ -54,7 +54,7 @@ export const Default: Story = {
 export const EmptyList: Story = {
   render: standalone(() => {
     const list = SummarySession.createEmptySummarySession();
-    list.label = 'Empty list';
+    list.ChatSession.label = 'Empty list';
     return list;
   }),
 };

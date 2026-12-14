@@ -1,66 +1,77 @@
-import { bindable, resolve } from 'aurelia';
+import { bindable, BindingMode, resolve, watch } from 'aurelia';
 import { SummarySession } from '../models/SummarySession';
 import { SummaryItem } from '../models/SummaryItem';
 import { DisplayType, IUiMessageDisplay } from '../contracts/ui/IDisplayMessage';
 import { IUiContextMenu } from '../contracts/ui/IContextMenu';
 import type { ContextMenuItem } from '../contracts/ui/IContextMenu';
+import type { MasterDetailContext } from './lib/master-detail-view/master-detail-view';
 
-
-export class SummaryListView {
-  @bindable lists: SummarySession[] = [];
-  @bindable selected: SummarySession | null = null;
+export class SummaryItemMaster {
+  /** Standalone only: the list whose summaries are shown. A pane shows the context's currentList instead. */
+  @bindable list: SummarySession | null = null;
 
   /**
-   * The selected summaries of the selected list, in click order. Multi-select
-   * is additive on ctrl-click (cmd on macOS); a plain click replaces it.
+   * The selected summaries of the list, in click order. Multi-select is
+   * additive on ctrl-click (cmd on macOS); a plain click replaces it.
    *
    * Always reassigned rather than mutated, so the bindable notifies and the
    * template's `includes` re-evaluates without relying on array observation.
    */
-  @bindable selectedItems: SummaryItem[] = [];
+  @bindable({ mode: BindingMode.twoWay }) selectedItems: SummaryItem[] = [];
 
-  /** The most recently clicked selected summary, shown in the history pane. */
+  /** Set only when composed as a master-detail-view pane. */
+  context: MasterDetailContext | null = null;
+
+  /** The most recently clicked selected summary. As a pane, this is what the detail sees. */
   get activeItem(): SummaryItem | null {
     return this.selectedItems[this.selectedItems.length - 1] ?? null;
+  }
+
+  /** The summaries shown: the context's currentList as a pane, otherwise the bound list's summaries. */
+  get items(): SummaryItem[] | null {
+    if (this.context) return (this.context.currentList as SummaryItem[] | null) ?? null;
+    return this.list?.summaries ?? null;
   }
 
   private readonly messageDisplay = resolve(IUiMessageDisplay);
   private readonly contextMenu = resolve(IUiContextMenu);
 
-  readonly masterAddMenuItems: ContextMenuItem[] = [
-    { displayName: 'Add Above', callback: () => this.addList('above') },
-    { displayName: 'Add Below', callback: () => this.addList('below') },
-  ];
-
-  /** Right-click on a list row: selects that list, then opens the list menu there. */
-  openListMenu(list: SummarySession, event: MouseEvent) {
-    this.selected = list;
-    this.contextMenu.show({ items: this.masterAddMenuItems, x: event.clientX, y: event.clientY }, this);
+  activate(context: MasterDetailContext): void {
+    this.context = context;
+    this.selectFromContext(context.currentItem);
   }
 
-  /**
-   * Inserts a new, empty list above or below the selected one. With nothing
-   * selected, "above" means the top and "below" the end. The new list becomes
-   * the selection.
-   */
-  addList(where: 'above' | 'below') {
-    const selectedIndex = this.selected ? this.lists.indexOf(this.selected) : -1;
-    let index: number;
-    if (selectedIndex === -1) {
-      index = where === 'above' ? 0 : this.lists.length;
-    } else {
-      index = where === 'above' ? selectedIndex : selectedIndex + 1;
-    }
+  /** Switching lists drops the item selection; the items are gone from view. */
+  listChanged(): void {
+    this.selectedItems = [];
+  }
 
-    const list = SummarySession.createEmptySummarySession();
-    list.label = '<Insert Label Here>';
-    this.lists.splice(index, 0, list);
-    this.selected = list;
+  @watch((view: SummaryItemMaster) => view.context?.currentList)
+  contextListChanged(): void {
+    if (!this.context) return;
+    this.selectedItems = [];
+  }
+
+  @watch((view: SummaryItemMaster) => view.context?.currentItem)
+  contextItemChanged(item: unknown): void {
+    if (!this.context || item === this.activeItem) return;
+    this.selectFromContext(item);
+  }
+
+  selectedItemsChanged(): void {
+    if (this.context && this.context.currentItem !== this.activeItem) {
+      this.context.currentItem = this.activeItem;
+    }
+  }
+
+  private selectFromContext(item: unknown): void {
+    const summary = item as SummaryItem | null | undefined;
+    this.selectedItems = summary && this.items?.includes(summary) ? [summary] : [];
   }
 
   readonly detailAddMenuItems: ContextMenuItem[] = [
-    { displayName: 'Add Above', callback: () => this.addItem('above') },
-    { displayName: 'Add Below', callback: () => this.addItem('below') },
+    { displayName: 'Insert New Above', callback: () => this.addItem('above') },
+    { displayName: 'Insert New Below', callback: () => this.addItem('below') },
   ];
 
   /**
@@ -81,11 +92,11 @@ export class SummaryListView {
    * selection, and `order` is renumbered to match array position.
    */
   addItem(where: 'above' | 'below') {
-    if (!this.selected) {
+    const summaries = this.items;
+    if (!summaries) {
       this.messageDisplay.displayMessage("No list selected", DisplayType.Warning);
       return;
     }
-    const summaries = this.selected.summaries;
     const selectedIndices = this.selectedItems
       .map(item => summaries.indexOf(item))
       .filter(index => index !== -1);
@@ -104,8 +115,8 @@ export class SummaryListView {
   }
 
   moveItem(item: SummaryItem, offset: -1 | 1) {
-    if (!this.selected) return;
-    const summaries = this.selected.summaries;
+    const summaries = this.items;
+    if (!summaries) return;
     const index = summaries.indexOf(item);
     const target = index + offset;
     if (index === -1 || target < 0 || target >= summaries.length) return;
@@ -115,35 +126,12 @@ export class SummaryListView {
     this.selectedItems = [item];
   }
 
-  onMasterKeydown(event: KeyboardEvent) {
-    if (event.key !== 'Delete') return;
-    const target = event.target as HTMLElement;
-    if (target.closest('input, textarea, [contenteditable]')) return;
-    if (!this.selected) return;
-    void this.deleteSelected();
-  }
-
   onDetailKeydown(event: KeyboardEvent) {
     if (event.key !== 'Delete') return;
     const target = event.target as HTMLElement;
     if (target.closest('input, textarea, [contenteditable]')) return;
     if (this.selectedItems.length === 0) return;
     void this.deleteSelectedItems();
-  }
-
-  binding() {
-    if (!this.selected && this.lists.length > 0) {
-      this.selected = this.lists[0];
-    }
-  }
-
-  select(list: SummarySession) {
-    this.selected = list;
-  }
-
-  /** Switching lists drops the item selection; the items are gone from view. */
-  selectedChanged() {
-    this.selectedItems = [];
   }
 
   selectItem(item: SummaryItem, event?: MouseEvent) {
@@ -158,43 +146,19 @@ export class SummaryListView {
       : [...this.selectedItems, item];
   }
 
-  async deleteSelected() {
-    if (!this.selected) {
-       this.messageDisplay.displayMessage("No list selected", DisplayType.Warning )
-      return;
-    }
-    const index = this.lists.indexOf(this.selected);
-    if (index === -1){
-       this.messageDisplay.displayMessage("List not found", DisplayType.Warning );
-      return;
-    }
-    const confirmed = await this.messageDisplay.confirmMessage(
-      {
-        messageText: `Delete "${this.selected.label}"?`,
-        confirmText: 'Delete',
-      },
-      true,
-      this
-    );
-    if (!confirmed) return;
-    this.lists.splice(index, 1);
-    this.selected = this.lists[index] ?? this.lists[index - 1] ?? null;
-    this.messageDisplay.displayMessage("List deleted", DisplayType.Success );
-  }
-
   async deleteSelectedItems() {
-    if (!this.selected) {
-      this.messageDisplay.displayMessage("No list selected", DisplayType.Warning );
+    // Captured before the await: the confirmation yields, so neither
+    // `this.items` nor `this.selectedItems` is guaranteed to still describe
+    // the list these items came from.
+    const summaries = this.items;
+    if (!summaries) {
+      this.messageDisplay.displayMessage("No list selected", DisplayType.Warning);
       return;
     }
     if (this.selectedItems.length === 0) {
-      this.messageDisplay.displayMessage("No summaries selected", DisplayType.Warning );
+      this.messageDisplay.displayMessage("No summaries selected", DisplayType.Warning);
       return;
     }
-    // Captured before the await: the confirmation yields, so neither
-    // `this.selected` nor `this.selectedItems` is guaranteed to still describe
-    // the list these items came from.
-    const summaries = this.selected.summaries;
     const items = this.selectedItems;
     const confirmed = await this.messageDisplay.confirmMessage(
       {
@@ -208,9 +172,7 @@ export class SummaryListView {
     );
     if (!confirmed) return;
     // Bottom-up: removing an index shifts every later one down, so the
-    // indices still pending are all below the one being spliced out. Splicing
-    // one entry at a time keeps the mutations scoped to the deleted items,
-    // where replacing the whole array would report every survivor as changed.
+    // indices still pending are all below the one being spliced out.
     const indices = items
       .map(item => summaries.indexOf(item))
       .filter(index => index !== -1)

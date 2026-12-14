@@ -1,0 +1,63 @@
+<import from="@tabler/icons-webfont/dist/tabler-icons.min.css"></import>
+<div class="summary-info-detail">
+  <template if.bind="chat">
+    <section class="info-section">
+      <h2 class="info-heading">${chat.label || '(untitled)'}</h2>
+    </section>
+
+    <template if.bind="summary">
+      <section class="info-section">
+        <dl class="info-readonly">
+          <dt>ID</dt>
+          <dd class="mono">${summary.id}</dd>
+          <dt>length</dt>
+          <dd>${summary.summaries.length}</dd>
+        </dl>
+      </section>
+
+      <section class="info-section">
+        <label class="info-field">
+          <span class="info-label">Overview</span>
+          <textarea rows="4" value.bind="summary.overview"></textarea>
+        </label>
+        <label class="info-field">
+          <span class="info-label">Timestamp</span>
+          <input type="datetime-local" value.bind="timestampText">
+        </label>
+        <div class="info-field">
+          <span class="info-label">Tags</span>
+          <div class="tag-editor">
+            <span class="tag" repeat.for="tag of summary.tags">
+              ${tag}
+              <button type="button" class="tag-remove" title="Remove tag" aria-label="Remove tag ${tag}"
+                      click.trigger="removeTag(tag)">
+                <i class="ti ti-x"></i>
+              </button>
+            </span>
+            <input type="text" class="tag-input" placeholder="Add tag…"
+                   value.bind="newTag"
+                   keydown.trigger="onTagKeydown($event)">
+          </div>
+        </div>
+      </section>
+    </template>
+    <div class="empty-state" else>No summary for this chat session.</div>
+
+    <section class="info-section">
+      <h3 class="info-heading">Chat session</h3>
+      <dl class="info-readonly">
+        <dt>Description</dt>
+        <dd>${chat.shortDescription || '(no description)'}</dd>
+        <dt>ID</dt>
+        <dd class="mono">${chat.id}</dd>
+        <dt>Started</dt>
+        <dd>${chat.startMessageTime.toLocaleString()}</dd>
+        <dt>Last message</dt>
+        <dd>${chat.lastMessageTime.toLocaleString()}</dd>
+        <dt>Chat items</dt>
+        <dd>${chat.chatItemList.length}</dd>
+      </dl>
+    </section>
+  </template>
+  <div class="empty-state" else>Select a chat session to view its details.</div>
+</div>

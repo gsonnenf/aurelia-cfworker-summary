@@ -6,7 +6,10 @@
 }
 
 .provenance-content {
-  display: block;
+  margin: 0;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .provenance-container .empty-state {

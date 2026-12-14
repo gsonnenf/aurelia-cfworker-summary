@@ -1,4 +1,4 @@
-.summary-session-items {
+.summary-item-master {
   --grid-border-color: #888;
   --accent-color: #1976d2;
   --accent-surface: #e3f0fb;
@@ -11,7 +11,7 @@
 
 /* min-height 0: a flex item defaults to its content height, which would let
    a long list push the toolbar out of the pane instead of scrolling. */
-.summary-session-items .detail-list {
+.summary-item-master .detail-list {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
@@ -23,20 +23,20 @@
 }
 
 /* Selection is styled on the host element from here rather than inside
-   summary-item-view, because the parent owns which item is current. The
+   summary-item-row, because the parent owns which item is current. The
    transparent border reserves the 3px so selecting does not shift the row. */
-.summary-session-items .summary-item {
+.summary-item-master .summary-item {
   display: block;
   border-left: 3px solid transparent;
   cursor: pointer;
 }
 
-.summary-session-items .summary-item.selected {
+.summary-item-master .summary-item.selected {
   border-left-color: var(--accent-color);
   background: var(--accent-surface);
 }
 
-.summary-session-items .detail-controls {
+.summary-item-master .detail-controls {
   display: flex;
   justify-content: flex-end;
   gap: 9px;
@@ -44,23 +44,23 @@
   border-top: 1px solid var(--grid-border-color);
 }
 
-.summary-session-items .detail-controls .icon-button {
+.summary-item-master .detail-controls .icon-button {
   color: #444;
 }
 
-.summary-session-items .detail-controls .add-button {
+.summary-item-master .detail-controls .add-button {
   color: var(--accent-color);
 }
 
-.summary-session-items .detail-controls .trash-button {
+.summary-item-master .detail-controls .trash-button {
   color: #c62828;
 }
 
-.summary-session-items .detail-controls :is(.add-button, .trash-button) {
+.summary-item-master .detail-controls :is(.add-button, .trash-button) {
   position: relative;
 }
 
-.summary-session-items .detail-controls :is(.add-button, .trash-button)::before {
+.summary-item-master .detail-controls :is(.add-button, .trash-button)::before {
   content: '';
   position: absolute;
   left: -5px;
@@ -69,16 +69,16 @@
   border-left: 1px solid #ccc;
 }
 
-.summary-session-items .detail-controls .icon-button:disabled {
+.summary-item-master .detail-controls .icon-button:disabled {
   color: #bbb;
   cursor: default;
 }
 
-.summary-session-items .detail-controls .icon-button:disabled:hover {
+.summary-item-master .detail-controls .icon-button:disabled:hover {
   background: none;
 }
 
-.summary-session-items .empty-state {
+.summary-item-master .empty-state {
   padding: 10px;
   color: #888;
   font-style: italic;

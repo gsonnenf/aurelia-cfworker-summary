@@ -1,7 +1,7 @@
 <import from="@tabler/icons-webfont/dist/tabler-icons.min.css"></import>
-<import from="./summary-item-view"></import>
-<import from="./lib/editable-label/editable-label"></import>
-<import from="./summary-provenance-view"></import>
+<import from="../summary-item-row"></import>
+<import from="../lib/editable-label/editable-label"></import>
+<import from="../summary-provenance-detail"></import>
 <div class="summary-list-container">
   <div class="master-pane">
     <div class="master-list" tabindex="0" keydown.trigger="onMasterKeydown($event)">
@@ -37,7 +37,7 @@
   <div class="detail-pane">
     <div class="detail-list" tabindex="0" keydown.trigger="onDetailKeydown($event)">
       <template if.bind="selected">
-        <summary-item-view repeat.for="summaryItem of selected.summaries"
+        <summary-item-row repeat.for="summaryItem of selected.summaries"
                            class="summary-item ${selectedItems.includes(summaryItem) ? 'selected' : ''}"
                            click.trigger="selectItem(summaryItem, $event)"
                            contextmenu.trigger:prevent="openItemMenu(summaryItem, $event)"
@@ -45,7 +45,7 @@
                            can-move-up.bind="!$first"
                            can-move-down.bind="!$last"
                            move-up.bind="() => moveItem(summaryItem, -1)"
-                           move-down.bind="() => moveItem(summaryItem, 1)"></summary-item-view>
+                           move-down.bind="() => moveItem(summaryItem, 1)"></summary-item-row>
         <div class="empty-state" if.bind="!selected.summaries.length">This list has no summaries.</div>
       </template>
       <div class="empty-state" else>Select a list to view its summaries.</div>
@@ -65,6 +65,6 @@
   <ui-splitter class="pane-splitter detail-splitter" direction="horizontal"
                size="600" min="120" max="1600"></ui-splitter>
   <div class="history-pane">
-    <summary-provenance-view summary.bind="activeItem"></summary-provenance-view>
+    <summary-provenance-detail summary.bind="activeItem"></summary-provenance-detail>
   </div>
 </div>

@@ -1,11 +1,10 @@
 export type ChatItemRole = 'user' | 'assistant' | 'system' | 'agent';
 
 export class ChatItem {
-   constructor(
+  constructor(
     public id: string,
-    public timestamp: Date,
     public role: ChatItemRole,
     public content: string,
+    public timestamp: Date = new Date(),
   ) {}
-
 }

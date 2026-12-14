@@ -3,24 +3,24 @@ import { SummaryItem } from './SummaryItem';
 
 export class SummarySession {
   constructor(
+    public ChatSession: ChatSession,
+    public summaries: SummaryItem[] = [],
     public id: string,
-    public timestamp: Date,
-    public label: string,
     public overview: string,
     public tags: string[] = [],
-    public summaries: SummaryItem[] = [],
-    public ChatSession: ChatSession,
+    public timestamp: Date,
+
+
   ) {}
 
-  static createEmptySummarySession(): SummarySession {
+  static createEmptySummarySession(chatSession? : ChatSession): SummarySession {
     return new SummarySession(
+      chatSession ?? ChatSession.createEmptyChatSession(),
+      [],
       crypto.randomUUID(),
+      '',
+      [],
       new Date(),
-      '',
-      '',
-      [],
-      [],
-      ChatSession.createEmptyChatSession(),
     );
   }
 }

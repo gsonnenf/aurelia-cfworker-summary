@@ -1,5 +1,9 @@
 import { CustomElement } from 'aurelia';
-import type { MasterDetailContext } from '../components/lib/master-detail-view/master-detail-view';
+import {
+  MasterDetailView,
+  type MasterDetailContext,
+  type MasterDetailPaneOption,
+} from '../components/lib/master-detail-view/master-detail-view';
 
 export interface MockItem {
   id: number;
@@ -13,6 +17,41 @@ export const createMockItems = (): MockItem[] => [
   { id: 3, name: 'Charlie', description: 'The third mock item.' },
   { id: 4, name: 'Delta', description: 'The fourth mock item.' },
   { id: 5, name: 'Echo', description: 'The fifth mock item.' },
+];
+
+export interface MockGroup {
+  id: number;
+  name: string;
+  description: string;
+  items: MockItem[];
+}
+
+export const createMockGroups = (): MockGroup[] => [
+  {
+    id: 1,
+    name: 'Greek',
+    description: 'Letters of the Greek alphabet.',
+    items: [
+      { id: 11, name: 'Alpha', description: 'First Greek letter.' },
+      { id: 12, name: 'Beta', description: 'Second Greek letter.' },
+      { id: 13, name: 'Gamma', description: 'Third Greek letter.' },
+    ],
+  },
+  {
+    id: 2,
+    name: 'NATO',
+    description: 'The NATO phonetic alphabet.',
+    items: [
+      { id: 21, name: 'Alpha', description: 'NATO word for A.' },
+      { id: 22, name: 'Bravo', description: 'NATO word for B.' },
+    ],
+  },
+  {
+    id: 3,
+    name: 'Empty',
+    description: 'A group with no items.',
+    items: [],
+  },
 ];
 
 class MockPane {
@@ -78,4 +117,45 @@ export const MockDetailFullView = CustomElement.define(
     `,
   },
   class extends MockPane {},
+);
+
+export const MockNestedDetailView = CustomElement.define(
+  {
+    name: 'mock-nested-detail-view',
+    template: `
+      <master-detail-view current-list.bind="context.currentItem.items"
+                          master-component-list.bind="masters"
+                          detail-component-list.bind="details"
+                          master-size="180"
+                          master-min="120"></master-detail-view>
+    `,
+    dependencies: [MasterDetailView],
+  },
+  class extends MockPane {
+    masters: MasterDetailPaneOption[] = [{ label: 'Name', component: MockMasterNameView }];
+    details: MasterDetailPaneOption[] = [
+      { label: 'Description', component: MockDetailDescriptionView },
+      { label: 'Full', component: MockDetailFullView },
+    ];
+  },
+);
+
+export const MockNestedSingleDetailView = CustomElement.define(
+  {
+    name: 'mock-nested-single-detail-view',
+    template: `
+      <master-detail-view current-list.bind="context.currentItem.items"
+                          master-component-list.bind="masters"
+                          detail-component-list.bind="details"
+                          hide-single-tab-master.bind="true"
+                          hide-single-tab-detail.bind="true"
+                          master-size="180"
+                          master-min="120"></master-detail-view>
+    `,
+    dependencies: [MasterDetailView],
+  },
+  class extends MockPane {
+    masters: MasterDetailPaneOption[] = [{ label: 'Name', component: MockMasterNameView }];
+    details: MasterDetailPaneOption[] = [{ label: 'Full', component: MockDetailFullView }];
+  },
 );

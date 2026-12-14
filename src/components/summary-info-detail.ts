@@ -1,10 +1,11 @@
 import { bindable, watch } from 'aurelia';
+import { ChatSession } from '../models/ChatSession';
 import { SummarySession } from '../models/SummarySession';
 import type { MasterDetailContext } from './lib/master-detail-view/master-detail-view';
 
-export class SummarySessionInfo {
-  /** The list being described. In a master-detail-view this is the context's currentItem. */
-  @bindable list: SummarySession | null = null;
+export class SummaryInfoDetail {
+  /** The chat session being described. In a master-detail-view this is the context's currentItem. */
+  @bindable chat: ChatSession | null = null;
 
   /** Set only when composed as a master-detail-view pane. */
   context: MasterDetailContext | null = null;
@@ -12,19 +13,23 @@ export class SummarySessionInfo {
   /** Text of the add-tag input. */
   newTag = '';
 
+  get summary(): SummarySession | null {
+    return this.chat?.summarySession ?? null;
+  }
+
   activate(context: MasterDetailContext): void {
     this.context = context;
-    this.list = (context.currentItem as SummarySession | null | undefined) ?? null;
+    this.chat = (context.currentItem as ChatSession | null | undefined) ?? null;
   }
 
-  @watch((view: SummarySessionInfo) => view.context?.currentItem)
+  @watch((view: SummaryInfoDetail) => view.context?.currentItem)
   contextItemChanged(item: unknown): void {
     if (!this.context) return;
-    const list = (item as SummarySession | null | undefined) ?? null;
-    if (list !== this.list) this.list = list;
+    const chat = (item as ChatSession | null | undefined) ?? null;
+    if (chat !== this.chat) this.chat = chat;
   }
 
-  listChanged(): void {
+  chatChanged(): void {
     this.newTag = '';
   }
 
@@ -34,31 +39,33 @@ export class SummarySessionInfo {
    * Invalid Date.
    */
   get timestampText(): string {
-    const timestamp = this.list?.timestamp;
+    const timestamp = this.summary?.timestamp;
     if (!timestamp || isNaN(timestamp.getTime())) return '';
     const pad = (n: number) => String(n).padStart(2, '0');
     return `${timestamp.getFullYear()}-${pad(timestamp.getMonth() + 1)}-${pad(timestamp.getDate())}`
       + `T${pad(timestamp.getHours())}:${pad(timestamp.getMinutes())}`;
   }
   set timestampText(text: string) {
-    if (!this.list || !text) return;
+    if (!this.summary || !text) return;
     const parsed = new Date(text);
     if (isNaN(parsed.getTime())) return;
-    this.list.timestamp = parsed;
+    this.summary.timestamp = parsed;
   }
 
   /** Adds the typed tag, trimmed; blanks and duplicates are skipped. */
   addTag(): void {
-    if (!this.list) return;
+    const summary = this.summary;
+    if (!summary) return;
     const tag = this.newTag.trim();
     this.newTag = '';
-    if (!tag || this.list.tags.includes(tag)) return;
-    this.list.tags = [...this.list.tags, tag];
+    if (!tag || summary.tags.includes(tag)) return;
+    summary.tags = [...summary.tags, tag];
   }
 
   removeTag(tag: string): void {
-    if (!this.list) return;
-    this.list.tags = this.list.tags.filter(existing => existing !== tag);
+    const summary = this.summary;
+    if (!summary) return;
+    summary.tags = summary.tags.filter(existing => existing !== tag);
   }
 
   onTagKeydown(event: KeyboardEvent): boolean {

@@ -37,7 +37,7 @@
   min-width: 0;
 }
 
-.history-pane > summary-provenance-view {
+.history-pane > summary-provenance-detail {
   display: block;
   flex: 1 1 auto;
   min-height: 0;
@@ -162,7 +162,7 @@
 }
 
 /* Selection is styled on the host element from here rather than inside
-   summary-item-view, because the parent owns which item is current. The
+   summary-item-row, because the parent owns which item is current. The
    transparent border reserves the 3px so selecting does not shift the row. */
 .summary-item {
   display: block;
@@ -182,7 +182,7 @@
  *  :is(.master-controls, .detail-controls). That matches one class, so the  *
  *  specificity is identical to naming either pane directly — which these   *
  *  rules depend on, since they also override the global `.icon-button`     *
- *  styles that summary-item-view.css contributes.                          *
+ *  styles that summary-item-row.css contributes.                           *
  ***************************************************************************/
 
 .master-controls,

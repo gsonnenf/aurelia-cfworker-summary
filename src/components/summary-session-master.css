@@ -1,4 +1,4 @@
-.summary-session-list {
+.summary-session-master {
   --grid-border-color: #888;
   --accent-color: #1976d2;
   --accent-surface: #e3f0fb;
@@ -11,7 +11,7 @@
 
 /* min-height 0: a flex item defaults to its content height, which would let
    a long list push the toolbar out of the pane instead of scrolling. */
-.summary-session-list .master-list {
+.summary-session-master .master-list {
   flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
@@ -19,7 +19,7 @@
   padding: 6px;
 }
 
-.summary-session-list .master-row {
+.summary-session-master .master-row {
   padding: 8px 10px;
   border-bottom: 1px solid #eee;
   cursor: pointer;
@@ -27,23 +27,23 @@
 
 /* Hover before active: equal specificity, so the later rule wins when a
    row is both hovered and selected. */
-.summary-session-list .master-row:hover {
+.summary-session-master .master-row:hover {
   background: #f0f0f0;
 }
 
-.summary-session-list .master-row.active {
+.summary-session-master .master-row.active {
   background: var(--accent-surface);
   border-left: 3px solid var(--accent-color);
   padding-left: 7px;
 }
 
-.summary-session-list .master-label {
+.summary-session-master .master-label {
   display: block;
   min-width: 0;
   font-weight: 600;
 }
 
-.summary-session-list .master-meta {
+.summary-session-master .master-meta {
   display: flex;
   justify-content: space-between;
   gap: 8px;
@@ -52,14 +52,14 @@
   color: #666;
 }
 
-.summary-session-list .tag-group {
+.summary-session-master .tag-group {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   margin-top: 5px;
 }
 
-.summary-session-list .tag {
+.summary-session-master .tag {
   padding: 1px 6px;
   border-radius: 10px;
   background: #ededed;
@@ -67,7 +67,7 @@
   font-size: 11px;
 }
 
-.summary-session-list .master-controls {
+.summary-session-master .master-controls {
   display: flex;
   justify-content: flex-end;
   gap: 9px;
@@ -75,23 +75,23 @@
   border-top: 1px solid var(--grid-border-color);
 }
 
-.summary-session-list .master-controls .icon-button {
+.summary-session-master .master-controls .icon-button {
   color: #444;
 }
 
-.summary-session-list .master-controls .add-button {
+.summary-session-master .master-controls .add-button {
   color: var(--accent-color);
 }
 
-.summary-session-list .master-controls .trash-button {
+.summary-session-master .master-controls .trash-button {
   color: #c62828;
 }
 
-.summary-session-list .master-controls :is(.add-button, .trash-button) {
+.summary-session-master .master-controls :is(.add-button, .trash-button) {
   position: relative;
 }
 
-.summary-session-list .master-controls :is(.add-button, .trash-button)::before {
+.summary-session-master .master-controls :is(.add-button, .trash-button)::before {
   content: '';
   position: absolute;
   left: -5px;
@@ -100,16 +100,16 @@
   border-left: 1px solid #ccc;
 }
 
-.summary-session-list .master-controls .icon-button:disabled {
+.summary-session-master .master-controls .icon-button:disabled {
   color: #bbb;
   cursor: default;
 }
 
-.summary-session-list .master-controls .icon-button:disabled:hover {
+.summary-session-master .master-controls .icon-button:disabled:hover {
   background: none;
 }
 
-.summary-session-list .empty-state {
+.summary-session-master .empty-state {
   padding: 10px;
   color: #888;
   font-style: italic;

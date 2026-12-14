@@ -1,31 +1,65 @@
-import type { Meta, StoryObj } from '@aurelia/storybook';
+import { defineAureliaStory, type Meta, type StoryObj } from '@aurelia/storybook';
+import { Registration } from 'aurelia';
+import { UiSplitter, UiTab, UiTabs } from '@aurelia-ui-toolkits/headless';
 import { SummaryItemView } from '../components/summary-item-view';
-import { SummaryItemMock } from './summary-item-view.mock'
+import { SummarySession } from '../models/SummarySession';
+import {
+  createSummaryListMocks,
+  createSummaryListScrollTestMocks,
+} from './summary-list-view.mock';
+import { IUiMessageDisplay } from '../contracts/ui/IDisplayMessage';
+import { DisplayMessageSw } from '../services/ui/DisplayMessageSw';
+import { IUiContextMenu } from '../contracts/ui/IContextMenu';
+import { ContextMenuPopover } from '../services/ui/ContextMenuPopover';
 
 const meta: Meta<SummaryItemView> = {
-  title: 'Components/SummaryItemView',
+  title: 'SessionComponents/SummaryItemView',
   component: SummaryItemView,
+  parameters: {
+    aurelia: {
+      register: [
+        UiSplitter,
+        UiTabs,
+        UiTab,
+        Registration.singleton(IUiMessageDisplay, DisplayMessageSw),
+        Registration.singleton(IUiContextMenu, ContextMenuPopover),
+      ],
+    },
+  },
 };
 
 export default meta;
 
 type Story = StoryObj<SummaryItemView>;
 
+/**
+ * The session is built inside `render` so it never passes through
+ * Storybook's JSON-serialized args.
+ */
+const withSession = (createSession: () => SummarySession | null): Story['render'] => () =>
+  defineAureliaStory({
+    template: `
+      <div style="height: 500px">
+        <summary-item-view session.bind="session" selected.bind="selected"></summary-item-view>
+      </div>
+      <p>Selected: \${selected ? selected.id : '(none)'}</p>
+    `,
+    props: { session: createSession(), selected: null },
+    register: [SummaryItemView],
+  });
+
 export const Default: Story = {
-  args: {
-    summary: SummaryItemMock,
-  },
+  render: withSession(() => createSummaryListMocks()[0] ?? null),
 };
 
-export const Test: Story = {
-  args: {
-    summary: {
-      "__isClassInstance__": true,
-      "__className__": "SummaryItem",
-      "id": "s1",
-      "order": 1,
-      "messageContent": "Test messsage",
-      "summaryContent": "User asked about summary"
-    }
-  }
+export const EmptySession: Story = {
+  render: withSession(() => SummarySession.createEmptySummarySession()),
+};
+
+export const NoSession: Story = {
+  render: withSession(() => null),
+};
+
+export const ScrollTest: Story = {
+  render: withSession(() => createSummaryListScrollTestMocks()[0] ?? null),
 };

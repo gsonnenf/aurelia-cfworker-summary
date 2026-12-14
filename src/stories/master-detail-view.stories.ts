@@ -2,15 +2,18 @@ import { defineAureliaStory, type Meta, type StoryObj } from '@aurelia/storybook
 import { UiSplitter, UiTab, UiTabs } from '@aurelia-ui-toolkits/headless';
 import { MasterDetailView, type MasterDetailPaneOption } from '../components/lib/master-detail-view/master-detail-view';
 import {
+  createMockGroups,
   createMockItems,
   MockDetailDescriptionView,
   MockDetailFullView,
   MockMasterNameIdView,
   MockMasterNameView,
+  MockNestedDetailView,
+  MockNestedSingleDetailView,
 } from './master-detail-view.mock';
 
 const meta: Meta<MasterDetailView> = {
-  title: 'Components/MasterDetailView',
+  title: 'MasterDetailComponent/MasterDetailView',
   component: MasterDetailView,
   parameters: {
     aurelia: {
@@ -91,4 +94,59 @@ export const AllComponents: Story = {
       { label: 'Full', component: MockDetailFullView },
     ],
   ),
+};
+
+/**
+ * Groups in the outer master. The outer detail is a pane that hosts a second
+ * master-detail-view over the selected group's items, giving three panes.
+ *
+ * Known gap: pick an inner item, then another group. The inner selection is
+ * not cleared, so the inner detail can still show an item from the old group.
+ */
+export const Nested: Story = {
+  render: () =>
+    defineAureliaStory({
+      template: `
+        <div style="height: 400px">
+          <master-detail-view master-component-list.bind="masters"
+                              detail-component-list.bind="details"
+                              current-list.bind="groups"></master-detail-view>
+        </div>
+      `,
+      props: {
+        masters: [{ label: 'Group', component: MockMasterNameView }],
+        details: [
+          { label: 'Items', component: MockNestedDetailView },
+          { label: 'About', component: MockDetailDescriptionView },
+        ],
+        groups: createMockGroups(),
+      },
+      register: [MasterDetailView],
+    }),
+};
+
+/**
+ * Same as Nested, but the inner master-detail-view has one component per pane
+ * and hides both tab rows.
+ */
+export const NestedSingleTab: Story = {
+  render: () =>
+    defineAureliaStory({
+      template: `
+        <div style="height: 400px">
+          <master-detail-view master-component-list.bind="masters"
+                              detail-component-list.bind="details"
+                              current-list.bind="groups"></master-detail-view>
+        </div>
+      `,
+      props: {
+        masters: [{ label: 'Group', component: MockMasterNameView }],
+        details: [
+          { label: 'Items', component: MockNestedSingleDetailView },
+          { label: 'About', component: MockDetailDescriptionView },
+        ],
+        groups: createMockGroups(),
+      },
+      register: [MasterDetailView],
+    }),
 };

@@ -1,9 +1,9 @@
 <import from="@tabler/icons-webfont/dist/tabler-icons.min.css"></import>
-<import from="./summary-item-view"></import>
-<div class="summary-session-items">
+<import from="./summary-item-row"></import>
+<div class="summary-item-master">
   <div class="detail-list" tabindex="0" keydown.trigger="onDetailKeydown($event)">
-    <template if.bind="list">
-      <summary-item-view repeat.for="summaryItem of list.summaries"
+    <template if.bind="items">
+      <summary-item-row repeat.for="summaryItem of items"
                          class="summary-item ${selectedItems.includes(summaryItem) ? 'selected' : ''}"
                          click.trigger="selectItem(summaryItem, $event)"
                          contextmenu.trigger:prevent="openItemMenu(summaryItem, $event)"
@@ -11,8 +11,8 @@
                          can-move-up.bind="!$first"
                          can-move-down.bind="!$last"
                          move-up.bind="() => moveItem(summaryItem, -1)"
-                         move-down.bind="() => moveItem(summaryItem, 1)"></summary-item-view>
-      <div class="empty-state" if.bind="!list.summaries.length">This list has no summaries.</div>
+                         move-down.bind="() => moveItem(summaryItem, 1)"></summary-item-row>
+      <div class="empty-state" if.bind="!items.length">This list has no summaries.</div>
     </template>
     <div class="empty-state" else>Select a list to view its summaries.</div>
   </div>

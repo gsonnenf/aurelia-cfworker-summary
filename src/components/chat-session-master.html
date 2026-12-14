@@ -1,0 +1,28 @@
+<import from="@tabler/icons-webfont/dist/tabler-icons.min.css"></import>
+<import from="./lib/editable-label/editable-label"></import>
+<div class="chat-session-master">
+  <div class="master-list" tabindex="0" keydown.trigger="onMasterKeydown($event)">
+    <div class="master-row ${session === selected ? 'active' : ''}"
+         repeat.for="session of sessions"
+         click.trigger="select(session)"
+         contextmenu.trigger:prevent="openSessionMenu(session, $event)">
+      <editable-label class="master-label" value.bind="session.shortDescription"></editable-label>
+      <div class="master-meta">
+        <span>${session.lastMessageTime.toLocaleDateString()}</span>
+        <span>${session.chatItemList.length} messages</span>
+      </div>
+    </div>
+    <div class="empty-state" if.bind="!sessions.length">No chat sessions.</div>
+  </div>
+  <div class="master-controls">
+    <button class="icon-button add-button" title="Add" aria-label="Add"
+            click.trigger="addSession('below')">
+      <i class="ti ti-plus"></i>
+    </button>
+    <button class="icon-button trash-button" title="Delete" aria-label="Delete"
+            disabled.bind="!selected"
+            click.trigger="deleteSelected()">
+      <i class="ti ti-trash"></i>
+    </button>
+  </div>
+</div>
