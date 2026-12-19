@@ -2,7 +2,7 @@ import { defineAureliaStory, type Meta, type StoryObj } from '@aurelia/storybook
 import { SummaryInfoDetail } from '../components/summary-info-detail';
 import { ChatSession } from '../models/ChatSession';
 import { SummarySession } from '../models/SummarySession';
-import { createSummaryListMocks } from './summary-list-view.mock';
+import { createSummarizerChatMock } from './chat-session.mock';
 
 const meta: Meta<SummaryInfoDetail> = {
   title: 'MasterDetailComponent/SummaryInfoDetail',
@@ -39,7 +39,7 @@ const standalone = (createChat: () => ChatSession | null): Story['render'] => ()
   });
 
 export const Default: Story = {
-  render: standalone(() => createSummaryListMocks()[0]?.ChatSession ?? null),
+  render: standalone(createSummarizerChatMock),
 };
 
 export const EmptySummary: Story = {

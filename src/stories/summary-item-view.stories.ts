@@ -4,9 +4,9 @@ import { UiSplitter, UiTab, UiTabs } from '@aurelia-ui-toolkits/headless';
 import { SummaryItemView } from '../components/summary-item-view';
 import { SummarySession } from '../models/SummarySession';
 import {
-  createSummaryListMocks,
-  createSummaryListScrollTestMocks,
-} from './summary-list-view.mock';
+  createSummarizerChatMock,
+  createScrollTestChatMock,
+} from './chat-session.mock';
 import { IUiMessageDisplay } from '../contracts/ui/IDisplayMessage';
 import { DisplayMessageSw } from '../services/ui/DisplayMessageSw';
 import { IUiContextMenu } from '../contracts/ui/IContextMenu';
@@ -49,7 +49,7 @@ const withSession = (createSession: () => SummarySession | null): Story['render'
   });
 
 export const Default: Story = {
-  render: withSession(() => createSummaryListMocks()[0] ?? null),
+  render: withSession(() => createSummarizerChatMock().summarySession),
 };
 
 export const EmptySession: Story = {
@@ -61,5 +61,5 @@ export const NoSession: Story = {
 };
 
 export const ScrollTest: Story = {
-  render: withSession(() => createSummaryListScrollTestMocks()[0] ?? null),
+  render: withSession(() => createScrollTestChatMock(1).summarySession),
 };

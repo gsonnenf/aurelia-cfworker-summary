@@ -3,9 +3,9 @@ import { Registration } from 'aurelia';
 import { SummaryItemMaster } from '../components/summary-item-master';
 import { SummarySession } from '../models/SummarySession';
 import {
-  createSummaryListMocks,
-  createSummaryListScrollTestMocks,
-} from './summary-list-view.mock';
+  createSummarizerChatMock,
+  createChatSessionScrollTestMocks,
+} from './chat-session.mock';
 import { IUiMessageDisplay } from '../contracts/ui/IDisplayMessage';
 import { DisplayMessageSw } from '../services/ui/DisplayMessageSw';
 import { IUiContextMenu } from '../contracts/ui/IContextMenu';
@@ -48,7 +48,7 @@ const standalone = (createList: () => SummarySession | null): Story['render'] =>
   });
 
 export const Default: Story = {
-  render: standalone(() => createSummaryListMocks()[0] ?? null),
+  render: standalone(() => createSummarizerChatMock().summarySession),
 };
 
 export const EmptyList: Story = {
@@ -65,7 +65,9 @@ export const NoList: Story = {
 
 export const ScrollTest: Story = {
   render: standalone(() => {
-    const lists = createSummaryListScrollTestMocks();
+    const lists = createChatSessionScrollTestMocks()
+      .map(chat => chat.summarySession)
+      .filter((list): list is SummarySession => list !== null);
     return lists.reduce<SummarySession | null>(
       (longest, list) => (!longest || list.summaries.length > longest.summaries.length ? list : longest),
       null,

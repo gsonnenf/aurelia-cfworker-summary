@@ -3,10 +3,12 @@ import { Registration } from 'aurelia';
 import { SummarySessionMaster } from '../components/summary-session-master';
 import { ChatSession } from '../models/ChatSession';
 import {
-  createSummaryListMocks,
-  createSummaryListScrollTestMocks,
-  toChatSessions,
-} from './summary-list-view.mock';
+  createSummarizerChatMock,
+  createLayoutChatMock,
+  createEmptyChatMock,
+  createCachingChatMock,
+  createChatSessionScrollTestMocks,
+} from './chat-session.mock';
 import { IUiMessageDisplay } from '../contracts/ui/IDisplayMessage';
 import { DisplayMessageSw } from '../services/ui/DisplayMessageSw';
 import { IUiContextMenu } from '../contracts/ui/IContextMenu';
@@ -49,7 +51,12 @@ const standalone = (createSessions: () => ChatSession[]): Story['render'] => () 
   });
 
 export const Default: Story = {
-  render: standalone(() => toChatSessions(createSummaryListMocks())),
+  render: standalone(() => [
+    createSummarizerChatMock(),
+    createLayoutChatMock(),
+    createEmptyChatMock(),
+    createCachingChatMock(),
+  ]),
 };
 
 export const Empty: Story = {
@@ -57,5 +64,5 @@ export const Empty: Story = {
 };
 
 export const ScrollTest: Story = {
-  render: standalone(() => toChatSessions(createSummaryListScrollTestMocks())),
+  render: standalone(createChatSessionScrollTestMocks),
 };

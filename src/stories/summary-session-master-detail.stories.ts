@@ -8,10 +8,12 @@ import { SummaryItemMaster } from '../components/summary-item-master';
 import { ChatSession } from '../models/ChatSession';
 import { ChatSessionMaster } from '../components/chat-session-master';
 import {
-  createSummaryListMocks,
-  createSummaryListScrollTestMocks,
-  toChatSessions,
-} from './summary-list-view.mock';
+  createSummarizerChatMock,
+  createLayoutChatMock,
+  createEmptyChatMock,
+  createCachingChatMock,
+  createChatSessionScrollTestMocks,
+} from './chat-session.mock';
 import { IUiMessageDisplay } from '../contracts/ui/IDisplayMessage';
 import { DisplayMessageSw } from '../services/ui/DisplayMessageSw';
 import { IUiContextMenu } from '../contracts/ui/IContextMenu';
@@ -65,7 +67,12 @@ const withSessions = (createLists: () => ChatSession[]): Story['render'] => () =
   });
 
 export const Default: Story = {
-  render: withSessions(() => toChatSessions(createSummaryListMocks())),
+  render: withSessions(() => [
+    createSummarizerChatMock(),
+    createLayoutChatMock(),
+    createEmptyChatMock(),
+    createCachingChatMock(),
+  ]),
 };
 
 export const Empty: Story = {
@@ -73,5 +80,5 @@ export const Empty: Story = {
 };
 
 export const ScrollTest: Story = {
-  render: withSessions(() => toChatSessions(createSummaryListScrollTestMocks())),
+  render: withSessions(createChatSessionScrollTestMocks),
 };
