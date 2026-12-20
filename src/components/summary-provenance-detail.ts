@@ -15,8 +15,4 @@ export class SummaryProvenanceDetail {
   get provenance(): unknown {
     return this.context ? this.context.currentItem : this.summary;
   }
-
-  get provenanceJson(): string {
-    return JSON.stringify(this.provenance, null, 2);
-  }
 }

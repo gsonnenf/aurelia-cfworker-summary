@@ -1,0 +1,10 @@
+.json-text {
+  margin: 0;
+  padding: 0.5rem;
+  overflow: auto;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background-color: #f6f6f6;
+}

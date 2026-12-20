@@ -1,0 +1,5 @@
+<import from="./lib/json-text/json-text"></import>
+<div class="json-text-detail">
+  <json-text if.bind="current !== null && current !== undefined" item.bind="current"></json-text>
+  <div class="empty-state" else>Nothing selected.</div>
+</div>

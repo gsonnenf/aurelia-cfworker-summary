@@ -11,6 +11,16 @@ const preview = {
     aurelia: {
       register: [AureliaHeadlessConfiguration],
     },
+    options: {
+      storySort: {
+        order: [
+          'Main',
+          'MainComponents', ['SessionWorkspace', ['WorkspaceView', 'MasterDetailView','Master', '*']],
+          '*',
+          'Services',
+        ],
+      },
+    },
   },
 } satisfies Preview;
 

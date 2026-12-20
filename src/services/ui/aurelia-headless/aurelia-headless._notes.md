@@ -69,7 +69,7 @@ Each item is its own prompt. Do not batch.
    see Styling below.
 2. ~~Register the plugin~~ **done**, in *two* places — see below.
 3. ~~One story to confirm the components mount and bind~~ **done**:
-   `src/stories/DynamicTestAh.stories.ts` composes a `ui-segmented-control`
+   `src/stories/ui-services/DynamicComponentDemo.stories.ts` composes a `ui-segmented-control`
    into an `<au-compose>` on a button press. Mounting and two-way binding both
    survive dynamic composition.
 4. Add per-component CSS only as a component proves unusable without it.

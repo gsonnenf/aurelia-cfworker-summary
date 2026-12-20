@@ -5,13 +5,6 @@
   box-sizing: border-box;
 }
 
-.provenance-content {
-  margin: 0;
-  font-size: 0.85rem;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
 .provenance-container .empty-state {
   color: #888;
   font-style: italic;

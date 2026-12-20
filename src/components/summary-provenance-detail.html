@@ -1,4 +1,5 @@
+<import from="./lib/json-text/json-text"></import>
 <div class="provenance-container">
-  <pre if.bind="provenance !== null && provenance !== undefined" class="provenance-content">${provenanceJson}</pre>
+  <json-text if.bind="provenance !== null && provenance !== undefined" item.bind="provenance"></json-text>
   <div class="empty-state" else>No summary selected.</div>
 </div>

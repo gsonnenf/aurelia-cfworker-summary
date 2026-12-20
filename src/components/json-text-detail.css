@@ -1,0 +1,11 @@
+.json-text-detail {
+  height: 100%;
+  overflow: auto;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.json-text-detail .empty-state {
+  color: #888;
+  font-style: italic;
+}
