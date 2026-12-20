@@ -30,18 +30,18 @@ export default meta;
 type Story = StoryObj<SummaryItemView>;
 
 /**
- * The session is built inside `render` so it never passes through
+ * The summary session is built inside `render` so it never passes through
  * Storybook's JSON-serialized args.
  */
 const withSession = (createSession: () => SummarySession | null): Story['render'] => () =>
   defineAureliaStory({
     template: `
       <div style="height: 500px">
-        <summary-item-view session.bind="session" selected.bind="selected"></summary-item-view>
+        <summary-item-view summary-session.bind="summarySession" selected.bind="selected"></summary-item-view>
       </div>
       <p>Selected: \${selected ? selected.id : '(none)'}</p>
     `,
-    props: { session: createSession(), selected: null },
+    props: { summarySession: createSession(), selected: null },
     register: [SummaryItemView],
   });
 
@@ -57,6 +57,6 @@ export const NoSession: Story = {
   render: withSession(() => null),
 };
 
-export const ScrollTest: Story = {
+export const Scroll: Story = {
   render: withSession(() => createMockWorkbench_All().getWorkspaceById('scrolltest')!.chatSessions[0].summarySession),
 };

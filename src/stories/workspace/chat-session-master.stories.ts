@@ -35,12 +35,12 @@ const standalone = (createSessions: () => ChatSession[]): Story['render'] => () 
     template: `
       <div style="height: 400px; width: 300px; border: 1px solid #888">
         <chat-session-master style="display: block; height: 100%"
-                             sessions.bind="sessions"
+                             chat-sessions.bind="chatSessions"
                              selected.bind="selected"></chat-session-master>
       </div>
       <p>Selected: \${selected ? selected.label : '(none)'}</p>
     `,
-    props: { sessions: createSessions(), selected: null },
+    props: { chatSessions: createSessions(), selected: null },
     register: [ChatSessionMaster],
   });
 
@@ -48,14 +48,18 @@ export const Default: Story = {
   render: standalone(() => createMockWorkbench_All().getWorkspaceById('default')!.chatSessions),
 };
 
-export const ScrollTest: Story = {
-  render: standalone(() => createMockWorkbench_All().getWorkspaceById('scrolltest')!.chatSessions),
+export const Single: Story = {
+  render: standalone(() => createMockWorkbench_All().getWorkspaceById('single')!.chatSessions),
 };
 
-export const EmptyWorkspace: Story = {
-  render: standalone(() => createMockWorkbench_All().getWorkspaceById('emptyWorkspace')!.chatSessions),
+export const Scroll: Story = {
+  render: standalone(() => createMockWorkbench_All().getWorkspaceById('scrolltest')!.chatSessions),
 };
 
 export const EmptyChatSession: Story = {
   render: standalone(() => createMockWorkbench_All().getWorkspaceById('emptySession')!.chatSessions),
+};
+
+export const EmptyWorkspace: Story = {
+  render: standalone(() => createMockWorkbench_All().getWorkspaceById('emptyWorkspace')!.chatSessions),
 };

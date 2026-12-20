@@ -6,7 +6,7 @@ import type { ContextMenuItem } from '../contracts/ui/IContextMenu';
 import type { MasterDetailContext } from './lib/master-detail-view/master-detail-view';
 
 export class ChatSessionMaster {
-  @bindable sessions: ChatSession[] = [];
+  @bindable chatSessions: ChatSession[] = [];
   @bindable({ mode: BindingMode.twoWay }) selected: ChatSession | null = null;
 
   /** Set only when composed as a master-detail-view pane. */
@@ -17,7 +17,7 @@ export class ChatSessionMaster {
 
   activate(context: MasterDetailContext): void {
     this.context = context;
-    this.sessions = (context.currentList as ChatSession[] | null) ?? [];
+    this.chatSessions = (context.currentList as ChatSession[] | null) ?? [];
     this.selected = (context.currentItem as ChatSession | null | undefined) ?? null;
     this.selectFirstIfNone();
   }
@@ -27,8 +27,8 @@ export class ChatSessionMaster {
   }
 
   private selectFirstIfNone(): void {
-    if (!this.selected && this.sessions.length > 0) {
-      this.selected = this.sessions[0];
+    if (!this.selected && this.chatSessions.length > 0) {
+      this.selected = this.chatSessions[0];
     }
     if (this.context && this.context.currentItem !== this.selected) {
       this.context.currentItem = this.selected;
@@ -38,8 +38,16 @@ export class ChatSessionMaster {
   @watch((view: ChatSessionMaster) => view.context?.currentList)
   contextListChanged(list: unknown[] | null | undefined): void {
     if (!this.context) return;
-    const sessions = (list as ChatSession[] | null | undefined) ?? [];
-    if (sessions !== this.sessions) this.sessions = sessions;
+    const chatSessions = (list as ChatSession[] | null | undefined) ?? [];
+    if (chatSessions !== this.chatSessions) this.chatSessions = chatSessions;
+  }
+
+  /** A new list drops a selection that is not in it, then selects its first chat session. */
+  chatSessionsChanged(): void {
+    if (this.selected && !this.chatSessions.includes(this.selected)) {
+      this.selected = null;
+    }
+    this.selectFirstIfNone();
   }
 
   @watch((view: ChatSessionMaster) => view.context?.currentItem)
@@ -49,9 +57,9 @@ export class ChatSessionMaster {
     if (selected !== this.selected) this.selected = selected;
   }
 
-  selectedChanged(session: ChatSession | null): void {
-    if (this.context && this.context.currentItem !== session) {
-      this.context.currentItem = session;
+  selectedChanged(chatSession: ChatSession | null): void {
+    if (this.context && this.context.currentItem !== chatSession) {
+      this.context.currentItem = chatSession;
     }
   }
 
@@ -60,32 +68,32 @@ export class ChatSessionMaster {
     { displayName: 'Insert New Below', callback: () => this.addSession('below') },
   ];
 
-  /** Right-click on a session row: selects that session, then opens the menu there. */
-  openSessionMenu(session: ChatSession, event: MouseEvent) {
-    this.selected = session;
+  /** Right-click on a chat session row: selects that chat session, then opens the menu there. */
+  openSessionMenu(chatSession: ChatSession, event: MouseEvent) {
+    this.selected = chatSession;
     this.contextMenu.show({ items: this.masterAddMenuItems, x: event.clientX, y: event.clientY }, this);
   }
 
   /**
-   * Inserts a new, empty session above or below the selected one. With nothing
-   * selected, "above" means the top and "below" the end. The new session
-   * becomes the selection.
+   * Inserts a new, empty chat session above or below the selected one. With
+   * nothing selected, "above" means the top and "below" the end. The new
+   * chat session becomes the selection.
    */
   addSession(where: 'above' | 'below') {
-    const sessions = this.sessions;
-    const selectedIndex = this.selected ? sessions.indexOf(this.selected) : -1;
+    const chatSessions = this.chatSessions;
+    const selectedIndex = this.selected ? chatSessions.indexOf(this.selected) : -1;
     let index: number;
     if (selectedIndex === -1) {
-      index = where === 'above' ? 0 : sessions.length;
+      index = where === 'above' ? 0 : chatSessions.length;
     } else {
       index = where === 'above' ? selectedIndex : selectedIndex + 1;
     }
 
-    const session = ChatSession.createEmptyChatSession();
-    session.label = '<insert label here>';
-    session.shortDescription = '<insert description here>';
-    sessions.splice(index, 0, session);
-    this.selected = session;
+    const chatSession = ChatSession.createEmptyChatSession();
+    chatSession.label = '<insert label here>';
+    chatSession.description = '<insert description here>';
+    chatSessions.splice(index, 0, chatSession);
+    this.selected = chatSession;
   }
 
   onMasterKeydown(event: KeyboardEvent) {
@@ -96,8 +104,8 @@ export class ChatSessionMaster {
     void this.deleteSelected();
   }
 
-  select(session: ChatSession) {
-    this.selected = session;
+  select(chatSession: ChatSession) {
+    this.selected = chatSession;
   }
 
   async deleteSelected() {
@@ -106,8 +114,8 @@ export class ChatSessionMaster {
       this.messageDisplay.displayMessage("No chat session selected", DisplayType.Warning);
       return;
     }
-    const sessions = this.sessions;
-    const index = sessions.indexOf(selected);
+    const chatSessions = this.chatSessions;
+    const index = chatSessions.indexOf(selected);
     if (index === -1) {
       this.messageDisplay.displayMessage("Chat session not found", DisplayType.Warning);
       return;
@@ -123,8 +131,8 @@ export class ChatSessionMaster {
       this
     );
     if (!confirmed) return;
-    sessions.splice(index, 1);
-    this.selected = sessions[index] ?? sessions[index - 1] ?? null;
+    chatSessions.splice(index, 1);
+    this.selected = chatSessions[index] ?? chatSessions[index - 1] ?? null;
     this.messageDisplay.displayMessage("Chat session deleted", DisplayType.Success);
   }
 }

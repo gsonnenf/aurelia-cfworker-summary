@@ -39,6 +39,13 @@
   font-weight: 600;
 }
 
+.chat-session-master .master-description {
+  display: block;
+  min-width: 0;
+  font-size: 12px;
+  color: #444;
+}
+
 .chat-session-master .master-meta {
   display: flex;
   justify-content: space-between;

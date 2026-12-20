@@ -30,7 +30,7 @@ export function createMockWorkspace_NullSummary(): Workspace {
 
 function createChatSession_WithMessage(label: string): ChatSession {
   const id = crypto.randomUUID();
-  const shortDescription = '';
+  const description = '';
   const startMessageTime = new Date();
   const lastMessageTime = new Date();
   const chatItemList = [
@@ -39,26 +39,26 @@ function createChatSession_WithMessage(label: string): ChatSession {
         + 'It is here so the session has content while its summary is empty or missing.',
       new Date()),
   ];
-  return new ChatSession(chatItemList, id, label, shortDescription, startMessageTime, lastMessageTime);
+  return new ChatSession(id, label, description, startMessageTime, lastMessageTime, chatItemList);
 }
 
 function createChatSession_Empty(): ChatSession {
   const id = crypto.randomUUID();
   const label = 'Empty conversation';
-  const shortDescription = '';
+  const description = '';
   const startMessageTime = new Date();
   const lastMessageTime = new Date();
   const chatItemList: ChatItem[] = [];
-  const chatSession = new ChatSession(chatItemList, id, label, shortDescription, startMessageTime, lastMessageTime);
+  const chatSession = new ChatSession(id, label, description, startMessageTime, lastMessageTime, chatItemList);
   addSummarySession_Empty(chatSession);
   return chatSession;
 }
 
 function addSummarySession_Empty(chatSession: ChatSession): void {
   const id = crypto.randomUUID();
-  const overview = '';
+  const summaryDescription = '';
   const tags: string[] = [];
   const timestamp = new Date();
   const summaries: SummaryItem[] = [];
-  chatSession.summarySession = new SummarySession(chatSession, summaries, id, overview, tags, timestamp);
+  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, timestamp, summaries, tags);
 }

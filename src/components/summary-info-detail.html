@@ -1,24 +1,24 @@
 <import from="@tabler/icons-webfont/dist/tabler-icons.min.css"></import>
 <div class="summary-info-detail">
-  <template if.bind="chat">
+  <template if.bind="chatSession">
     <section class="info-section">
-      <h2 class="info-heading">${chat.label || '(untitled)'}</h2>
+      <h2 class="info-heading">${chatSession.label || '(untitled)'}</h2>
     </section>
 
-    <template if.bind="summary">
+    <template if.bind="summarySession">
       <section class="info-section">
         <dl class="info-readonly">
           <dt>ID</dt>
-          <dd class="mono">${summary.id}</dd>
+          <dd class="mono">${summarySession.id}</dd>
           <dt>length</dt>
-          <dd>${summary.summaries.length}</dd>
+          <dd>${summarySession.summaries.length}</dd>
         </dl>
       </section>
 
       <section class="info-section">
         <label class="info-field">
-          <span class="info-label">Overview</span>
-          <textarea rows="4" value.bind="summary.overview"></textarea>
+          <span class="info-label">Description</span>
+          <textarea rows="4" value.bind="summarySession.summaryDescription"></textarea>
         </label>
         <label class="info-field">
           <span class="info-label">Timestamp</span>
@@ -27,7 +27,7 @@
         <div class="info-field">
           <span class="info-label">Tags</span>
           <div class="tag-editor">
-            <span class="tag" repeat.for="tag of summary.tags">
+            <span class="tag" repeat.for="tag of summarySession.tags">
               ${tag}
               <button type="button" class="tag-remove" title="Remove tag" aria-label="Remove tag ${tag}"
                       click.trigger="removeTag(tag)">
@@ -47,15 +47,15 @@
       <h3 class="info-heading">Chat session</h3>
       <dl class="info-readonly">
         <dt>Description</dt>
-        <dd>${chat.shortDescription || '(no description)'}</dd>
+        <dd>${chatSession.description || '(no description)'}</dd>
         <dt>ID</dt>
-        <dd class="mono">${chat.id}</dd>
+        <dd class="mono">${chatSession.id}</dd>
         <dt>Started</dt>
-        <dd>${chat.startMessageTime.toLocaleString()}</dd>
+        <dd>${chatSession.startMessageTime.toLocaleString()}</dd>
         <dt>Last message</dt>
-        <dd>${chat.lastMessageTime.toLocaleString()}</dd>
+        <dd>${chatSession.lastMessageTime.toLocaleString()}</dd>
         <dt>Chat items</dt>
-        <dd>${chat.chatItemList.length}</dd>
+        <dd>${chatSession.chatItemList.length}</dd>
       </dl>
     </section>
   </template>

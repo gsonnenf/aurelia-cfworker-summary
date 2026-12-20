@@ -42,6 +42,14 @@ export class SummarySessionMaster {
     if (chatSessions !== this.chatSessions) this.chatSessions = chatSessions;
   }
 
+  /** A new list drops a selection that is not in it, then selects its first chat session. */
+  chatSessionsChanged(): void {
+    if (this.selected && !this.chatSessions.includes(this.selected)) {
+      this.selected = null;
+    }
+    this.selectFirstIfNone();
+  }
+
   @watch((view: SummarySessionMaster) => view.context?.currentItem)
   contextItemChanged(item: unknown): void {
     if (!this.context) return;

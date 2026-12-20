@@ -39,7 +39,7 @@ export type RegistryKey = string | symbol | object;
  * Register the implementation at startup instead:
  *
  * ```ts
- * Aurelia.register(Registration.singleton(IDisplayMessage, DisplayMessageSw))
+ * Aurelia.register(Registration.singleton(IUiMessageDisplay, DisplayMessageSw))
  * ```
  */
 export interface IUiMessageDisplay {
@@ -76,4 +76,4 @@ export interface IUiMessageDisplay {
   ): Promise<boolean>;
 }
 
-export const IUiMessageDisplay = DI.createInterface<IUiMessageDisplay>('IDisplayMessage');
+export const IUiMessageDisplay = DI.createInterface<IUiMessageDisplay>('IUiMessageDisplay');

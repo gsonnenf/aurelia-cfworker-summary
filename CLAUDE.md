@@ -36,12 +36,13 @@ Make file modification with the `Edit` or `Write` tool, not with `Bash`. The VSC
 npm start                # Vite dev server on http://localhost:9000 (auto-opens a browser unless CI is set)
 npm run build            # production build to dist/
 npm run lint             # eslint (src + test) followed by stylelint (src/**/*.css)
-npm test                 # lint (via pretest), then vitest — a single run, not watch mode
+npm run typecheck        # tsc --noEmit over src + test (does not check .html template bindings)
+npm test                 # lint and typecheck (via pretest), then vitest — a single run, not watch mode
 npm run storybook        # Storybook dev server on port 6006
 npm run build-storybook
 ```
 
-Running a subset of tests (calling vitest directly also skips the `pretest` lint step):
+Running a subset of tests (calling vitest directly also skips the `pretest` lint and typecheck steps):
 
 ```bash
 npx vitest run test/my-app.spec.ts       # one file
@@ -72,15 +73,23 @@ Consequences:
 - `src/contracts/` — interfaces, DI tokens and the enums they depend on, split by direction. Contract files carry no implementation and no third-party imports, so a contract never pulls a vendor SDK into whatever consumes it.
   - `src/contracts/ui/` — Interfaces that effect the UI
   - `src/contracts/api/` — backend, external apis, and data access (database, LLM, third-party API)
-- `src/services/` — implementations of the contracts, mirroring the same split. Both subfolders exist but are still empty.
+- `src/services/` — implementations of the contracts, mirroring the same split. `src/services/api/` is still empty.
   - `src/services/ui/` — imperative UI that renders its own DOM outside Aurelia's view hierarchy (a SweetAlert toast or dialog wrapper, for example). The dividing line against `src/components/` is whether the thing is used by writing a tag in a template or by calling a method on an injected class.
   - `src/services/api/` — implementations of the `contracts/api/` interfaces
 - `src/stories/` — Storybook stories plus `*.mock.ts` fixture data. Stories are discovered anywhere under `src/` by the `*.stories.ts` glob, so they may also sit next to a component (as `src/my-app.stories.ts` does).
 - `test/` — Vitest specs (`*.spec.ts`), kept outside `src/`
 
-### Display messages
+### UI services
 
-`src/contracts/ui/IDisplayMessage.ts` declares the `DisplayType` enum (`info`, `pending`, `success`, `fail`, `warning`, `error`, `critical`) and the `IDisplayMessage` interface: `message`, `displayType`, and an optional `callerIdentifier` typed `string | symbol | object` so a presenter can key per-caller display config off either a component instance (`this`) or its class. Nothing implements or consumes this yet. `sweetalert2` is a dependency and is the intended renderer, but no file imports it — keep that import inside the implementation, never in the contract.
+Each contract in `src/contracts/ui/` is a DI token with no default implementation; the implementation is registered at startup in `src/main.ts`, and again per story in Storybook (`parameters.aurelia.register`).
+
+| Contract (token) | File | Implementation |
+| --- | --- | --- |
+| `IUiMessageDisplay`: toasts (`displayMessage`) and yes/no confirmations (`confirmMessage`) | `IDisplayMessage.ts` | `DisplayMessageSw` (sweetalert2) |
+| `IDisplayForm`: modal text-entry forms | `IDisplayForm.ts` | `DisplayFormSw` (sweetalert2); not registered in `main.ts` yet |
+| `IUiContextMenu`: right-click menus | `IContextMenu.ts` | `ContextMenuPopover` (production), `ContextMenuDebug` (logs to the console) |
+
+`IDisplayMessage.ts` also declares the `DisplayType` enum (`info`, `pending`, `success`, `fail`, `warning`, `error`, `critical`) and `RegistryKey` (`string | symbol | object`). Every method takes an optional `callerIdentifier: RegistryKey`, so an implementation can key per-caller config off a component instance (`this`) or its class. Keep `sweetalert2` imports inside the `*Sw` implementations, never in a contract.
 
 ### Icons
 

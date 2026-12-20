@@ -5,18 +5,18 @@ import { SummaryProvenance } from '../../../models/SummaryProvenance';
 import { SummarySession } from '../../../models/SummarySession';
 import { Workspace } from '../../../models/Workspace';
 
-export function createMockWorkspace_Basic(): Workspace {
-  const id = crypto.randomUUID();
-  const chatSessions = [createChatSession_Basic()];
-  const label = 'Basic Workspace';
+export function createMockWorkspace_Single(): Workspace {
+  const id = 'single';
+  const chatSessions = [createChatSession_Single()];
+  const label = 'Single Workspace';
   const description = '';
   return new Workspace(id, chatSessions, label, description);
 }
 
-function createChatSession_Basic(): ChatSession {
+function createChatSession_Single(): ChatSession {
   const id = crypto.randomUUID();
-  const label = 'PDF export';
-  const shortDescription = 'Exporting a conversation as PDF';
+  const label = 'label: PDF export';
+  const description = 'chat: Exporting a conversation as PDF';
   const startMessageTime = new Date();
   const lastMessageTime = new Date();
   const chatItemList = [
@@ -26,14 +26,14 @@ function createChatSession_Basic(): ChatSession {
         + 'and I\'d rather not convert hundreds of files by hand every month.',
       new Date()),
   ];
-  const chatSession = new ChatSession(chatItemList, id, label, shortDescription, startMessageTime, lastMessageTime);
-  addSummarySession_Basic(chatSession);
+  const chatSession = new ChatSession(id, label, description, startMessageTime, lastMessageTime, chatItemList);
+  addSummarySession_Single(chatSession);
   return chatSession;
 }
 
-function addSummarySession_Basic(chatSession: ChatSession): void {
+function addSummarySession_Single(chatSession: ChatSession): void {
   const id = crypto.randomUUID();
-  const overview = 'User asks if an automated PDF export of conversations exists.';
+  const summaryDescription = 'summary: User asks if an automated PDF export of conversations exists.';
   const tags = ['export'];
   const timestamp = new Date();
   const chatItems = chatSession.chatItemList;
@@ -45,5 +45,5 @@ function addSummarySession_Basic(chatSession: ChatSession): void {
       new SummaryProvenance([{ chatItemId: chatItems[0].id }])
     ),
   ];
-  chatSession.summarySession = new SummarySession(chatSession, summaries, id, overview, tags, timestamp);
+  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, timestamp, summaries, tags);
 }

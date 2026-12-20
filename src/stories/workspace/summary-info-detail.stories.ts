@@ -13,27 +13,27 @@ export default meta;
 type Story = StoryObj<SummaryInfoDetail>;
 
 /**
- * Standalone: the component bound directly through its bindables. The chat is
- * built inside `render` so it never passes through Storybook's args, which
- * are JSON-serialized on hot reload and throw on Aurelia's circular observers.
+ * Standalone: the component bound directly through its bindables. The chat
+ * session is built inside `render` so it never passes through Storybook's args,
+ * which are JSON-serialized on hot reload and throw on Aurelia's circular observers.
  */
-const standalone = (createChat: () => ChatSession | null): Story['render'] => () =>
+const standalone = (createChatSession: () => ChatSession | null): Story['render'] => () =>
   defineAureliaStory({
     template: `
       <div style="height: 500px; width: 400px; border: 1px solid #888">
         <summary-info-detail style="display: block; height: 100%"
-                             chat.bind="chat"></summary-info-detail>
+                             chat-session.bind="chatSession"></summary-info-detail>
       </div>
-      <div if.bind="chat">
-        <p>Label: \${chat.label}</p>
-        <template if.bind="chat.summarySession">
-          <p style="white-space: pre-wrap">Overview: \${chat.summarySession.overview || '(none)'}</p>
-          <p>Timestamp: \${chat.summarySession.timestamp.toLocaleString()}</p>
-          <p>Tags: \${chat.summarySession.tags.join(', ') || '(none)'}</p>
+      <div if.bind="chatSession">
+        <p>Label: \${chatSession.label}</p>
+        <template if.bind="chatSession.summarySession">
+          <p style="white-space: pre-wrap">Description: \${chatSession.summarySession.summaryDescription || '(none)'}</p>
+          <p>Timestamp: \${chatSession.summarySession.timestamp.toLocaleString()}</p>
+          <p>Tags: \${chatSession.summarySession.tags.join(', ') || '(none)'}</p>
         </template>
       </div>
     `,
-    props: { chat: createChat() },
+    props: { chatSession: createChatSession() },
     register: [SummaryInfoDetail],
   });
 

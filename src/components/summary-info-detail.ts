@@ -5,7 +5,7 @@ import type { MasterDetailContext } from './lib/master-detail-view/master-detail
 
 export class SummaryInfoDetail {
   /** The chat session being described. In a master-detail-view this is the context's currentItem. */
-  @bindable chat: ChatSession | null = null;
+  @bindable chatSession: ChatSession | null = null;
 
   /** Set only when composed as a master-detail-view pane. */
   context: MasterDetailContext | null = null;
@@ -13,23 +13,23 @@ export class SummaryInfoDetail {
   /** Text of the add-tag input. */
   newTag = '';
 
-  get summary(): SummarySession | null {
-    return this.chat?.summarySession ?? null;
+  get summarySession(): SummarySession | null {
+    return this.chatSession?.summarySession ?? null;
   }
 
   activate(context: MasterDetailContext): void {
     this.context = context;
-    this.chat = (context.currentItem as ChatSession | null | undefined) ?? null;
+    this.chatSession = (context.currentItem as ChatSession | null | undefined) ?? null;
   }
 
   @watch((view: SummaryInfoDetail) => view.context?.currentItem)
   contextItemChanged(item: unknown): void {
     if (!this.context) return;
-    const chat = (item as ChatSession | null | undefined) ?? null;
-    if (chat !== this.chat) this.chat = chat;
+    const chatSession = (item as ChatSession | null | undefined) ?? null;
+    if (chatSession !== this.chatSession) this.chatSession = chatSession;
   }
 
-  chatChanged(): void {
+  chatSessionChanged(): void {
     this.newTag = '';
   }
 
@@ -39,33 +39,33 @@ export class SummaryInfoDetail {
    * Invalid Date.
    */
   get timestampText(): string {
-    const timestamp = this.summary?.timestamp;
+    const timestamp = this.summarySession?.timestamp;
     if (!timestamp || isNaN(timestamp.getTime())) return '';
     const pad = (n: number) => String(n).padStart(2, '0');
     return `${timestamp.getFullYear()}-${pad(timestamp.getMonth() + 1)}-${pad(timestamp.getDate())}`
       + `T${pad(timestamp.getHours())}:${pad(timestamp.getMinutes())}`;
   }
   set timestampText(text: string) {
-    if (!this.summary || !text) return;
+    if (!this.summarySession || !text) return;
     const parsed = new Date(text);
     if (isNaN(parsed.getTime())) return;
-    this.summary.timestamp = parsed;
+    this.summarySession.timestamp = parsed;
   }
 
   /** Adds the typed tag, trimmed; blanks and duplicates are skipped. */
   addTag(): void {
-    const summary = this.summary;
-    if (!summary) return;
+    const summarySession = this.summarySession;
+    if (!summarySession) return;
     const tag = this.newTag.trim();
     this.newTag = '';
-    if (!tag || summary.tags.includes(tag)) return;
-    summary.tags = [...summary.tags, tag];
+    if (!tag || summarySession.tags.includes(tag)) return;
+    summarySession.tags = [...summarySession.tags, tag];
   }
 
   removeTag(tag: string): void {
-    const summary = this.summary;
-    if (!summary) return;
-    summary.tags = summary.tags.filter(existing => existing !== tag);
+    const summarySession = this.summarySession;
+    if (!summarySession) return;
+    summarySession.tags = summarySession.tags.filter(existing => existing !== tag);
   }
 
   onTagKeydown(event: KeyboardEvent): boolean {

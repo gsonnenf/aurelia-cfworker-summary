@@ -48,10 +48,11 @@
     "lint:js": "eslint \"src/**/*.{js,ts}\" \"test/**/*.{js,ts}\"",
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint": "npm run lint:js && npm run lint:css",
-    "pretest": "npm run lint",
+    "pretest": "npm run lint && npm run typecheck",
     "start": "vite",
     "build": "vite build",
     "test": "vitest",
+    "typecheck": "tsc --noEmit",
     "storybook": "BROWSER=\"/mnt/c/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe\" storybook dev -p 6006",
     "build-storybook": "storybook build"
   },

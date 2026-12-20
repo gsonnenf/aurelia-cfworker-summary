@@ -55,14 +55,18 @@ export const Default: Story = {
   render: withSessions(() => createMockWorkbench_All().getWorkspaceById('default')!.chatSessions),
 };
 
-export const ScrollTest: Story = {
-  render: withSessions(() => createMockWorkbench_All().getWorkspaceById('scrolltest')!.chatSessions),
+export const Single: Story = {
+  render: withSessions(() => createMockWorkbench_All().getWorkspaceById('single')!.chatSessions),
 };
 
-export const EmptyWorkspace: Story = {
-  render: withSessions(() => createMockWorkbench_All().getWorkspaceById('emptyWorkspace')!.chatSessions),
+export const Scroll: Story = {
+  render: withSessions(() => createMockWorkbench_All().getWorkspaceById('scrolltest')!.chatSessions),
 };
 
 export const EmptyChatSession: Story = {
   render: withSessions(() => createMockWorkbench_All().getWorkspaceById('emptySession')!.chatSessions),
+};
+
+export const EmptyWorkspace: Story = {
+  render: withSessions(() => createMockWorkbench_All().getWorkspaceById('emptyWorkspace')!.chatSessions),
 };

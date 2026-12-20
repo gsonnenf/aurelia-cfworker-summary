@@ -7,14 +7,14 @@
                          class="summary-item ${selectedItems.includes(summaryItem) ? 'selected' : ''}"
                          click.trigger="selectItem(summaryItem, $event)"
                          contextmenu.trigger:prevent="openItemMenu(summaryItem, $event)"
-                         summary.bind="summaryItem"
+                         summary-item.bind="summaryItem"
                          can-move-up.bind="!$first"
                          can-move-down.bind="!$last"
                          move-up.bind="() => moveItem(summaryItem, -1)"
                          move-down.bind="() => moveItem(summaryItem, 1)"></summary-item-row>
-      <div class="empty-state" if.bind="!items.length">This list has no summaries.</div>
+      <div class="empty-state" if.bind="!items.length">This summary session has no summary items.</div>
     </template>
-    <div class="empty-state" else>Select a list to view its summaries.</div>
+    <div class="empty-state" else>Select a summary session to view its summary items.</div>
   </div>
   <div class="detail-controls">
     <button class="icon-button add-button" title="Add" aria-label="Add"

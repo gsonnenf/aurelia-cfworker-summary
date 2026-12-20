@@ -3,12 +3,14 @@ import { EditableLabel } from '../../components/lib/editable-label/editable-labe
 import {
   EditableLabelBasicMock,
   EditableLabelButtonsMock,
+  type EditableLabelButtonsArgs,
   EditableLabelCoerceMock,
   EditableLabelCustomExitMock,
   EditableLabelOneLineMock,
   EditableLabelPriceMock,
   EditableLabelRequiredMock,
   EditableLabelSmokeMock,
+  type EditableLabelSmokeArgs,
   EditableLabelSuggestMock,
   EditableLabelTextareaMock,
   EditableLabelTriggerMock,
@@ -27,7 +29,7 @@ type Story = StoryObj<EditableLabel>;
  * Smoke test: two-way binding, direct and through a nested object, to confirm
  * the edit reaches the model and not just the view.
  */
-export const SmokeTest: Story = {
+export const SmokeTest: StoryObj<EditableLabelSmokeArgs> = {
   render: () => ({
     template: `
       <p><editable-label value.bind="myText"></editable-label></p>
@@ -155,7 +157,7 @@ export const RightClickOrF2ToEdit: Story = {
  * needed as well: without it Enter and Escape would still commit or discard an
  * edit without the Save and Discard buttons being involved.
  */
-export const ExternalButtons: Story = {
+export const ExternalButtons: StoryObj<EditableLabelButtonsArgs> = {
   render: () => ({
     template: `
       <p>

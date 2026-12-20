@@ -7,11 +7,11 @@ import type { ContextMenuItem } from '../contracts/ui/IContextMenu';
 import type { MasterDetailContext } from './lib/master-detail-view/master-detail-view';
 
 export class SummaryItemMaster {
-  /** Standalone only: the list whose summaries are shown. A pane shows the context's currentList instead. */
-  @bindable list: SummarySession | null = null;
+  /** Standalone only: the summary session whose summary items are shown. A pane shows the context's currentList instead. */
+  @bindable summarySession: SummarySession | null = null;
 
   /**
-   * The selected summaries of the list, in click order. Multi-select is
+   * The selected summary items, in click order. Multi-select is
    * additive on ctrl-click (cmd on macOS); a plain click replaces it.
    *
    * Always reassigned rather than mutated, so the bindable notifies and the
@@ -27,10 +27,10 @@ export class SummaryItemMaster {
     return this.selectedItems[this.selectedItems.length - 1] ?? null;
   }
 
-  /** The summaries shown: the context's currentList as a pane, otherwise the bound list's summaries. */
+  /** The summary items shown: the context's currentList as a pane, otherwise the bound summary session's summaries. */
   get items(): SummaryItem[] | null {
     if (this.context) return (this.context.currentList as SummaryItem[] | null) ?? null;
-    return this.list?.summaries ?? null;
+    return this.summarySession?.summaries ?? null;
   }
 
   private readonly messageDisplay = resolve(IUiMessageDisplay);
@@ -41,8 +41,8 @@ export class SummaryItemMaster {
     this.selectFromContext(context.currentItem);
   }
 
-  /** Switching lists drops the item selection; the items are gone from view. */
-  listChanged(): void {
+  /** Switching summary sessions drops the item selection; the items are gone from view. */
+  summarySessionChanged(): void {
     this.selectedItems = [];
   }
 
@@ -94,7 +94,7 @@ export class SummaryItemMaster {
   addItem(where: 'above' | 'below') {
     const summaries = this.items;
     if (!summaries) {
-      this.messageDisplay.displayMessage("No list selected", DisplayType.Warning);
+      this.messageDisplay.displayMessage("No summary session selected", DisplayType.Warning);
       return;
     }
     const selectedIndices = this.selectedItems
@@ -108,7 +108,7 @@ export class SummaryItemMaster {
       index = where === 'above' ? Math.min(...selectedIndices) : Math.max(...selectedIndices) + 1;
     }
 
-    const item = new SummaryItem(crypto.randomUUID(), index, '<Insert Message Here>', '<Insert Summary Here>');
+    const item = new SummaryItem(crypto.randomUUID(), index, '<Insert Summary Here>');
     summaries.splice(index, 0, item);
     summaries.forEach((summary, position) => summary.order = position);
     this.selectedItems = [item];
@@ -152,7 +152,7 @@ export class SummaryItemMaster {
     // the list these items came from.
     const summaries = this.items;
     if (!summaries) {
-      this.messageDisplay.displayMessage("No list selected", DisplayType.Warning);
+      this.messageDisplay.displayMessage("No summary session selected", DisplayType.Warning);
       return;
     }
     if (this.selectedItems.length === 0) {
@@ -180,6 +180,7 @@ export class SummaryItemMaster {
     for (const index of indices) {
       summaries.splice(index, 1);
     }
+    summaries.forEach((summary, position) => summary.order = position);
     this.selectedItems = [];
     this.messageDisplay.displayMessage(
       indices.length === 1 ? "Item deleted" : `${indices.length} items deleted`,

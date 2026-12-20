@@ -15,7 +15,24 @@ const preview = {
       storySort: {
         order: [
           'Main',
-          'MainComponents', ['SessionWorkspace', ['WorkspaceView', 'MasterDetailView','Master', '*']],
+          'MainComponents', 
+            ['SessionWorkspace', [
+              'WorkspaceView', 
+                ['Default', 'Single', 'Scroll', 'Empty Chat Session', 'Empty Workspace', '*'], 
+              'ChatSessionView',
+                ['ChatSessionView',
+                  ['Default', 'Single', 'Scroll', 'Empty Chat Session', 'Empty Workspace', '*'],
+                'ChatSessionMaster',
+                  ['Default', 'Single', 'Scroll', 'Empty Chat Session', 'Empty Workspace', '*'],
+                '*'],
+              'SummarySessionView',
+                ['SummarySessionView',
+                  ['Default', 'Single', 'Scroll', 'Empty Chat Session', 'Empty Workspace', '*'],
+                'SummarySessionMaster',
+                  ['Default', 'Single', 'Scroll', 'Empty Chat Session', 'Empty Workspace', '*'],
+                '*'],
+              '*']
+              ],
           '*',
           'Services',
         ],

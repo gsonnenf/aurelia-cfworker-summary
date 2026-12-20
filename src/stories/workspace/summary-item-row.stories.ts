@@ -13,6 +13,6 @@ type Story = StoryObj<SummaryItemRow>;
 
 export const Default: Story = {
   args: {
-    summary: createMockWorkbench_All().getWorkspaceById('default')!.chatSessions[0].summarySession!.summaries[0],
+    summaryItem: createMockWorkbench_All().getWorkspaceById('default')!.chatSessions[0].summarySession!.summaries[0],
   },
 };

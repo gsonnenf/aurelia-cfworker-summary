@@ -6,6 +6,7 @@ import {
   createMockWorkspace_NullSummary,
 } from './workspace-empty.mock';
 import { createMockWorkspace_ScrollTest } from './workspace-scroll-test.mock';
+import { createMockWorkspace_Single } from './workspace-single.mock';
 
 export function createMockWorkbench_All(): Workbench {
   const id = crypto.randomUUID();
@@ -16,6 +17,7 @@ export function createMockWorkbench_All(): Workbench {
     createMockWorkspace_EmptySession(),
     createMockWorkspace_NullSummary(),
     createMockWorkspace_ScrollTest(),
+    createMockWorkspace_Single(),
   ];
   const activeWorkspaceId = workspaces[0].id;
   const createdAt = new Date();

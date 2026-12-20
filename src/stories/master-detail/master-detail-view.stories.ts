@@ -30,7 +30,7 @@ type Story = StoryObj<MasterDetailView>;
  * No master or detail component selected: two empty panes with the splitter
  * between them. The button assigns a list of 5 empty objects.
  */
-export const EmptyPanes: Story = {
+export const EmptyPanes: StoryObj<{ items: unknown[] | null; hideMaster: boolean; hideDetail: boolean }> = {
   render: () => ({
     template: `
       <div style="height: 400px">

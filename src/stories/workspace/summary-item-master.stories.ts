@@ -26,21 +26,21 @@ export default meta;
 type Story = StoryObj<SummaryItemMaster>;
 
 /**
- * Standalone: the component bound directly through its bindables. The list is
- * built inside `render` so it never passes through Storybook's args, which
- * are JSON-serialized on hot reload and throw on Aurelia's circular observers.
+ * Standalone: the component bound directly through its bindables. The summary
+ * session is built inside `render` so it never passes through Storybook's args,
+ * which are JSON-serialized on hot reload and throw on Aurelia's circular observers.
  */
-const standalone = (createList: () => SummarySession | null): Story['render'] => () =>
+const standalone = (createSummarySession: () => SummarySession | null): Story['render'] => () =>
   defineAureliaStory({
     template: `
       <div style="height: 500px; width: 600px; border: 1px solid #888">
         <summary-item-master style="display: block; height: 100%"
-                             list.bind="list"
+                             summary-session.bind="summarySession"
                              selected-items.bind="selectedItems"></summary-item-master>
       </div>
       <p>Selected items: \${selectedItems.length}</p>
     `,
-    props: { list: createList(), selectedItems: [] },
+    props: { summarySession: createSummarySession(), selectedItems: [] },
     register: [SummaryItemMaster],
   });
 
@@ -49,7 +49,7 @@ export const Default: Story = {
     createMockWorkbench_All().getWorkspaceById('default')!.chatSessions[0].summarySession),
 };
 
-export const ScrollTest: Story = {
+export const Scroll: Story = {
   render: standalone(() =>
     createMockWorkbench_All().getWorkspaceById('scrolltest')!.chatSessions[0].summarySession),
 };
