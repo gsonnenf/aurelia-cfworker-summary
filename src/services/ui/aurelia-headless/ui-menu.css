@@ -1,0 +1,23 @@
+/*
+ * Plain-CSS translation of headless-tailwind's ui-menu-theme.css.
+ * Requires ui-popup.css and ui-list.css.
+ */
+
+/* stylelint-disable selector-class-pattern */
+
+ui-menu,
+.ui-menu {
+  display: contents;
+}
+
+.ui-menu .ui-list {
+  min-width: 14rem;
+}
+
+.ui-popup__panel .ui-list {
+  max-height: calc(var(--ui-popup-available-height, 100vh) - 1.5rem);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+}

@@ -1,0 +1,22 @@
+/*
+ * Plain-CSS translation of headless-tailwind's ui-popup-theme.css.
+ * Requires the tokens in headless-tokens.css.
+ */
+
+/* stylelint-disable selector-class-pattern */
+
+.ui-popup {
+  display: contents;
+}
+
+.ui-popup__panel {
+  z-index: 80;
+  padding: 0.75rem;
+  border: 1px solid var(--color-card-border);
+  border-radius: 0.75rem;
+  background-color: var(--color-canvas);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-ink-700);
+  box-shadow: var(--ui-shadow-xl);
+}

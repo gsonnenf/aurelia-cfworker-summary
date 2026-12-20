@@ -1,0 +1,16 @@
+<import from="@tabler/icons-webfont/dist/tabler-icons.min.css"></import>
+<div class="slr-container">
+  <div class="slr-content">
+    <au-compose component.bind="itemComponent" model.bind="item"></au-compose>
+  </div>
+  <div class="slr-button-group">
+    <div class="slr-order-buttons">
+      <button class="slr-icon-button slr-move-up-button" title="Move up" aria-label="Move up" click.trigger:stop="moveUp?.()" disabled.bind="!canMoveUp">
+        <i class="ti ti-chevron-compact-up"></i>
+      </button>
+      <button class="slr-icon-button slr-move-down-button" title="Move down" aria-label="Move down" click.trigger:stop="moveDown?.()" disabled.bind="!canMoveDown">
+        <i class="ti ti-chevron-compact-down"></i>
+      </button>
+    </div>
+  </div>
+</div>

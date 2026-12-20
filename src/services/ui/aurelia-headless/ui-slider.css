@@ -1,0 +1,168 @@
+/*
+ * Plain-CSS translation of headless-tailwind's ui-slider-theme.css.
+ *
+ * Selectors, state hooks and token names match the upstream theme exactly;
+ * only the @apply lines are expanded into ordinary declarations. Requires the
+ * tokens in headless-tokens.css.
+ *
+ * The native range input sits invisibly over the drawn track; only its thumb
+ * is visible.
+ */
+
+/* stylelint-disable selector-class-pattern, no-descending-specificity */
+
+ui-slider,
+.ui-slider {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.ui-slider[data-range] .ui-slider__native {
+  pointer-events: none;
+}
+
+.ui-slider[data-range] .ui-slider__native::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+
+.ui-slider[data-range] .ui-slider__native::-moz-range-thumb {
+  pointer-events: auto;
+}
+
+.ui-slider[data-range] .ui-slider__native:focus {
+  z-index: 30;
+}
+
+.ui-slider .ui-slider__native:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--color-ring);
+}
+
+.ui-slider .ui-slider__native:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--color-ring);
+}
+
+.ui-slider[data-active] .ui-slider__native::-webkit-slider-thumb {
+  background-color: var(--color-outline-hover);
+}
+
+.ui-slider[data-active] .ui-slider__native::-moz-range-thumb {
+  background-color: var(--color-outline-hover);
+}
+
+.ui-slider[data-invalid] .ui-slider__fill {
+  background: var(--color-validation-text);
+}
+
+.ui-slider[data-invalid] .ui-slider__native::-webkit-slider-thumb {
+  border-color: var(--color-validation-text);
+}
+
+.ui-slider[data-invalid] .ui-slider__native::-moz-range-thumb {
+  border-color: var(--color-validation-text);
+}
+
+.ui-slider[data-disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ui-slider[data-disabled] .ui-slider__native {
+  cursor: not-allowed;
+}
+
+.ui-slider[data-readonly] .ui-slider__native {
+  cursor: default;
+}
+
+.ui-slider__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  color: var(--color-ink-900);
+}
+
+.ui-slider__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+}
+
+.ui-slider__track {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: var(--color-card-muted);
+  pointer-events: none;
+}
+
+.ui-slider__fill {
+  position: absolute;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--color-primary-600);
+}
+
+.ui-slider__native {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 2.5rem;
+  margin: 0;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+}
+
+.ui-slider__native::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  background: transparent;
+}
+
+.ui-slider__native::-moz-range-track {
+  height: 0.5rem;
+  background: transparent;
+}
+
+.ui-slider__native::-webkit-slider-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: -0.375rem;
+  border: 2px solid var(--color-primary-600);
+  border-radius: 9999px;
+  background-color: var(--color-card);
+  box-shadow: var(--ui-shadow-sm);
+  appearance: none;
+}
+
+.ui-slider__native::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--color-primary-600);
+  border-radius: 9999px;
+  background-color: var(--color-card);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+.ui-slider__native--end {
+  z-index: 20;
+}
+
+.ui-slider__subscript {
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}
+
+.ui-slider__helper {
+  color: var(--color-ink-500);
+}
+
+.ui-slider__errors {
+  color: var(--color-validation-text);
+}

@@ -1,0 +1,73 @@
+@font-face {
+  font-family: "tabler-icons-300";
+  src: url("@tabler/icons-webfont/dist/fonts/tabler-icons-300.woff2") format("woff2");
+}
+
+.slr-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+
+.slr-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-right: 10px;
+}
+
+.slr-button-group {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  padding-left: 10px;
+  border-left: 1px solid #ccc;
+  align-self: stretch;
+}
+
+.slr-order-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.slr-icon-button {
+  display: flex;
+  padding: 5px 2px;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  line-height: 1;
+  color: #555;
+}
+
+.slr-icon-button i {
+  font-family: "tabler-icons-300", sans-serif !important;
+  font-size: 26px;
+  transform: scaleY(1.5);
+}
+
+.slr-icon-button:hover {
+  background: #f0f0f0;
+}
+
+.slr-icon-button:disabled {
+  color: #bbb;
+  cursor: default;
+}
+
+.slr-icon-button:disabled:hover {
+  background: none;
+}

@@ -1,0 +1,146 @@
+/*
+ * Plain-CSS translation of headless-tailwind's ui-chip-theme.css.
+ *
+ * Selectors, state hooks and token names match the upstream theme exactly;
+ * only the @apply lines are expanded into ordinary declarations. Requires the
+ * tokens in headless-tokens.css.
+ */
+
+/* stylelint-disable selector-class-pattern */
+
+ui-chip,
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ui-chip-min-height);
+  gap: var(--ui-chip-gap);
+  padding: var(--ui-chip-padding-y) var(--ui-chip-padding-x);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--ui-chip-radius);
+  background-color: var(--color-card);
+  color: var(--color-ink-700);
+  font-size: var(--ui-chip-font-size);
+  font-weight: 600;
+  line-height: 1.5;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--ui-duration-base) var(--ui-ease-standard),
+    border-color var(--ui-duration-base) var(--ui-ease-standard),
+    color var(--ui-duration-base) var(--ui-ease-standard);
+}
+
+.ui-chip[data-hover] {
+  background-color: var(--color-card-muted);
+  color: var(--color-ink-900);
+}
+
+.ui-chip:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.ui-chip[data-active] {
+  transform: scale(0.98);
+}
+
+.ui-chip[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-chip[data-tone="primary"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.ui-chip[data-tone="success"] {
+  border-color: var(--color-success-border);
+  color: var(--color-success-text);
+}
+
+.ui-chip[data-tone="warning"] {
+  border-color: var(--color-warning-border);
+  color: var(--color-warning-text);
+}
+
+.ui-chip[data-tone="danger"] {
+  border-color: var(--color-danger-border);
+  color: var(--color-danger-text);
+}
+
+.ui-chip[data-selected] {
+  border-color: var(--color-primary-600);
+  background-color: var(--color-primary-600);
+  color: var(--color-on-primary);
+}
+
+.ui-chip[data-selected][data-tone="success"] {
+  border-color: var(--color-success-border);
+  background: var(--color-success-border);
+}
+
+.ui-chip[data-selected][data-tone="warning"] {
+  border-color: var(--color-warning-border);
+  background: var(--color-warning-border);
+}
+
+.ui-chip[data-selected][data-tone="danger"] {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-border);
+}
+
+.ui-chip__content {
+  display: contents;
+}
+
+.ui-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-inline-end: -0.375rem;
+  border-radius: 9999px;
+  opacity: 0.7;
+  outline: none;
+}
+
+.ui-chip__remove:hover {
+  opacity: 1;
+  background: var(--color-hover-overlay);
+}
+
+.ui-chip[data-selected] .ui-chip__remove:hover {
+  background: var(--color-on-primary-overlay);
+}
+
+.ui-chip__remove-icon {
+  position: relative;
+  display: block;
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+.ui-chip__remove-icon::before,
+.ui-chip__remove-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 0.625rem;
+  height: 0.125rem;
+  border-radius: 9999px;
+  background-color: currentcolor;
+  transform-origin: center;
+}
+
+.ui-chip__remove-icon::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.ui-chip__remove-icon::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}

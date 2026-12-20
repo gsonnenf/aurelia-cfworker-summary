@@ -1,0 +1,32 @@
+<import from="@tabler/icons-webfont/dist/tabler-icons.min.css"></import>
+<import from="./sortable-list-row"></import>
+<div class="sortable-list">
+  <div class="sl-list" ref="listEl" tabindex="0" keydown.trigger="onListKeydown($event)">
+    <template if.bind="list">
+      <sortable-list-row repeat.for="item of list"
+                         class="sl-row ${selectedItems.includes(item) ? 'selected' : ''}"
+                         click.trigger="selectItem(item, $event)"
+                         contextmenu.trigger:prevent="openItemMenu(item, $event)"
+                         item.bind="item"
+                         item-component.bind="itemComponent"
+                         can-move-up.bind="!$first"
+                         can-move-down.bind="!$last"
+                         move-up.bind="() => moveItem(item, -1)"
+                         move-down.bind="() => moveItem(item, 1)"></sortable-list-row>
+      <div class="sl-empty-state" if.bind="!list.length">${emptyText}</div>
+    </template>
+    <div class="sl-empty-state" else>${noListText}</div>
+  </div>
+  <div class="sl-controls">
+    <button class="sl-icon-button sl-add-button" title="Add" aria-label="Add"
+            if.bind="createItem"
+            click.trigger="addItem('below')">
+      <i class="ti ti-plus"></i>
+    </button>
+    <button class="sl-icon-button sl-trash-button" title="Delete" aria-label="Delete"
+            disabled.bind="!selectedItems.length"
+            click.trigger="deleteSelectedItems()">
+      <i class="ti ti-trash"></i>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,195 @@
+/*
+ * Plain-CSS translation of headless-tailwind's ui-button-theme.css: ui-button
+ * and ui-icon-button.
+ *
+ * Selectors, state hooks and token names match the upstream theme exactly;
+ * only the @apply lines are expanded into ordinary declarations. Requires the
+ * tokens in headless-tokens.css.
+ *
+ * Both components render on a native <button>. Upstream relies on Tailwind's
+ * Preflight to strip the browser's button font and margin; they are reset
+ * here instead.
+ */
+
+/* stylelint-disable no-descending-specificity */
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: var(--ui-button-padding-y) var(--ui-button-padding-x);
+  border: 2px solid transparent;
+  border-radius: var(--ui-button-radius);
+  font-family: inherit;
+  font-size: var(--ui-button-font-size);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--ui-duration-base) var(--ui-ease-standard),
+    transform var(--ui-duration-base) var(--ui-ease-standard),
+    box-shadow var(--ui-duration-base) var(--ui-ease-standard),
+    border-color var(--ui-duration-base) var(--ui-ease-standard);
+}
+
+.ui-button:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.ui-button[data-active] {
+  transform: scale(0.97);
+}
+
+.ui-button[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-button:not([data-primary], [data-outlined]) {
+  background-color: var(--color-card-muted);
+  color: var(--color-ink-900);
+}
+
+.ui-button:not([data-primary], [data-outlined])[data-hover] {
+  background-color: var(--color-outline-hover);
+}
+
+.ui-button[data-primary] {
+  background-color: var(--color-primary-600);
+  color: var(--color-on-primary);
+}
+
+.ui-button[data-primary][data-hover] {
+  background-color: var(--color-primary-700);
+}
+
+.ui-button[data-primary][data-active] {
+  background-color: var(--color-primary-800);
+}
+
+.ui-button[data-outlined] {
+  border-color: var(--color-accent);
+  background-color: transparent;
+  color: var(--color-accent);
+}
+
+.ui-button[data-outlined][data-hover] {
+  background-color: var(--color-outline-hover);
+}
+
+.ui-button[data-outlined][data-active] {
+  background-color: var(--color-outline-active);
+}
+
+.ui-button[data-danger]:not([data-outlined]) {
+  border-color: transparent;
+  background: var(--color-danger-border);
+  color: #fff;
+}
+
+.ui-button[data-danger]:not([data-outlined])[data-hover] {
+  background: color-mix(in srgb, var(--color-danger-border) 88%, black);
+}
+
+.ui-button[data-danger]:not([data-outlined])[data-active] {
+  background: color-mix(in srgb, var(--color-danger-border) 78%, black);
+}
+
+.ui-button[data-outlined][data-danger] {
+  border-color: var(--color-danger-border);
+  background: transparent;
+  color: var(--color-danger-border);
+}
+
+.ui-button[data-outlined][data-danger][data-hover] {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.ui-button[data-outlined][data-danger][data-active] {
+  background: var(--color-danger-bg);
+}
+
+.ui-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--ui-icon-button-size);
+  height: var(--ui-icon-button-size);
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--ui-icon-button-radius);
+  background-color: transparent;
+  font-family: inherit;
+  line-height: 0;
+  color: var(--color-ink-700);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--ui-duration-base) var(--ui-ease-standard),
+    transform var(--ui-duration-base) var(--ui-ease-standard),
+    box-shadow var(--ui-duration-base) var(--ui-ease-standard),
+    border-color var(--ui-duration-base) var(--ui-ease-standard),
+    color var(--ui-duration-base) var(--ui-ease-standard);
+}
+
+.ui-icon-button[data-size="small"] {
+  width: var(--ui-icon-button-small-size);
+  height: var(--ui-icon-button-small-size);
+}
+
+.ui-icon-button[data-size="medium"] {
+  width: var(--ui-icon-button-medium-size);
+  height: var(--ui-icon-button-medium-size);
+}
+
+.ui-icon-button[data-size="large"] {
+  width: var(--ui-icon-button-large-size);
+  height: var(--ui-icon-button-large-size);
+}
+
+.ui-icon-button[data-hover] {
+  background-color: var(--color-outline-hover);
+  color: var(--color-ink-900);
+}
+
+.ui-icon-button[data-outlined] {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.ui-icon-button[data-outlined][data-hover] {
+  background-color: var(--color-outline-hover);
+}
+
+.ui-icon-button[data-outlined][data-active] {
+  background-color: var(--color-outline-active);
+}
+
+.ui-icon-button[data-danger] {
+  color: var(--color-danger-border);
+}
+
+.ui-icon-button[data-danger][data-hover] {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.ui-icon-button:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.ui-icon-button[data-active] {
+  transform: scale(0.94);
+}
+
+.ui-icon-button[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,178 @@
+/*
+ * Plain-CSS translation of headless-tailwind's ui-select-theme.css.
+ *
+ * Selectors, state hooks and token names match the upstream theme exactly;
+ * only the @apply lines are expanded into ordinary declarations. Requires the
+ * tokens in headless-tokens.css. The dropdown is styled by ui-menu.css,
+ * ui-popup.css and ui-list.css.
+ *
+ * Upstream relies on Tailwind's Preflight to make every box border-box; the
+ * control sets box-sizing here instead.
+ */
+
+/* stylelint-disable selector-class-pattern, no-descending-specificity */
+
+ui-select,
+.ui-select {
+  display: grid;
+  width: 100%;
+  row-gap: var(--ui-field-gap);
+}
+
+.ui-select .ui-select__control:focus-visible {
+  border-color: var(--color-primary-600);
+  box-shadow: 0 0 0 3px var(--color-ring);
+}
+
+.ui-select[data-hover]:not([data-disabled]) .ui-select__control {
+  background: var(--color-subtle-overlay);
+}
+
+.ui-select[data-active] .ui-select__control {
+  border-color: var(--color-primary-700);
+}
+
+.ui-select[data-invalid] .ui-select__control {
+  border-color: var(--color-validation-border);
+}
+
+.ui-select[data-disabled] .ui-select__control {
+  background-color: var(--color-card-muted);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ui-select[data-open] .ui-select__chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.ui-select:not([data-inset]) .ui-select__inset-label {
+  display: none;
+}
+
+.ui-select[data-inset] .ui-select__value {
+  height: var(--ui-field-inset-control-height);
+  padding-top: var(--ui-field-inset-padding-top);
+  padding-bottom: var(--ui-field-inset-padding-bottom);
+}
+
+.ui-select[data-inset] .ui-select__label {
+  display: none;
+}
+
+.ui-select[data-inset] .ui-select__inset-label[data-floating] {
+  transform: translateY(-0.5rem) scale(var(--ui-field-inset-label-scale));
+  font-size: var(--ui-field-inset-label-font-size);
+  color: var(--color-ink-700);
+}
+
+.ui-select__label {
+  font-size: var(--ui-field-label-font-size);
+  font-weight: 600;
+  line-height: var(--ui-field-label-line-height);
+  color: var(--color-ink-900);
+}
+
+.ui-select__control {
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  padding-inline: var(--ui-field-padding-x);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--ui-field-radius);
+  background-color: transparent;
+  outline: none;
+  cursor: pointer;
+  transition:
+    border-color var(--ui-duration-base) var(--ui-ease-standard),
+    box-shadow var(--ui-duration-base) var(--ui-ease-standard),
+    background-color var(--ui-duration-base) var(--ui-ease-standard);
+}
+
+.ui-select__leading,
+.ui-select__trailing {
+  grid-row: 1;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-ink-500);
+}
+
+.ui-select__leading {
+  grid-column: 1;
+  margin-inline-end: 0.5rem;
+}
+
+.ui-select__trailing {
+  grid-column: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: 0.5rem;
+}
+
+.ui-select__chevron {
+  display: block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--color-ink-500);
+  border-bottom: 2px solid var(--color-ink-500);
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.ui-select__inset-label {
+  position: absolute;
+  z-index: 2;
+  grid-column: 2;
+  grid-row: 1;
+  place-self: center start;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-ink-500);
+  pointer-events: none;
+  transform-origin: left top;
+  transition:
+    transform var(--ui-duration-base) var(--ui-ease-standard),
+    font-size var(--ui-duration-base) var(--ui-ease-standard),
+    color var(--ui-duration-base) var(--ui-ease-standard);
+}
+
+.ui-select__value {
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: var(--ui-field-control-height);
+  overflow: hidden;
+  background: transparent;
+  font-size: var(--ui-field-font-size);
+  line-height: var(--ui-field-line-height);
+  color: var(--color-ink-900);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  outline: none;
+}
+
+.ui-select__value[data-placeholder] {
+  color: var(--color-ink-500);
+}
+
+.ui-select__subscript {
+  padding-inline: var(--ui-field-padding-x);
+  font-size: var(--ui-field-subscript-font-size);
+  line-height: var(--ui-field-subscript-line-height);
+}
+
+.ui-select__helper {
+  color: var(--color-ink-500);
+}
+
+.ui-select__errors {
+  color: var(--color-validation-text);
+}

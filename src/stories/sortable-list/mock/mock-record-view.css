@@ -1,0 +1,11 @@
+/* stylelint-disable selector-class-pattern */
+
+.mock-record-view {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mock-record-view > ui-chip {
+  align-self: flex-start;
+}

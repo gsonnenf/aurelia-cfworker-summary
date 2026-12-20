@@ -1,0 +1,134 @@
+/*
+ * Plain-CSS translation of headless-tailwind's ui-list-theme.css.
+ *
+ * Selectors, state hooks and token names match the upstream theme exactly;
+ * only the @apply lines are expanded into ordinary declarations. Requires the
+ * tokens in headless-tokens.css.
+ *
+ * The drag-reorder rules (ui-reorder, the drag ghost and drop indicators) are
+ * not translated yet.
+ */
+
+/* stylelint-disable selector-class-pattern, no-descending-specificity */
+
+.ui-list {
+  box-sizing: border-box;
+  display: block;
+  padding: var(--ui-list-padding);
+  overflow: hidden;
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--ui-list-radius);
+  background-color: transparent;
+  outline: none;
+  user-select: none;
+}
+
+.ui-list .ui-list__scroller {
+  display: grid;
+  align-content: start;
+  gap: var(--ui-list-gap);
+  height: 100%;
+  min-height: 0;
+  max-height: inherit;
+  overflow: auto;
+}
+
+.ui-list-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0;
+  padding: var(--ui-list-item-padding-y) var(--ui-list-item-padding-x);
+  border-radius: var(--ui-list-item-radius);
+  font-size: var(--ui-list-item-font-size);
+  line-height: var(--ui-list-item-line-height);
+  color: var(--color-ink-700);
+  transition: background-color var(--ui-duration-base) var(--ui-ease-standard);
+}
+
+.ui-list-item[data-secondary] {
+  min-height: var(--ui-list-secondary-min-height);
+}
+
+.ui-list-item:not([data-secondary]) .ui-icon-button {
+  width: 1.75rem;
+  height: 1.25rem;
+}
+
+.ui-list-item[data-active] {
+  background-color: var(--color-outline-hover);
+  color: var(--color-ink-900);
+}
+
+.ui-list-item[data-selected] {
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+}
+
+.ui-list-item[data-selected][data-active] {
+  background: var(--color-selected-hover);
+}
+
+.ui-list-item[data-selected] .ui-list-item__leading,
+.ui-list-item[data-selected] .ui-list-item__trailing,
+.ui-list-item[data-selected] .ui-list-item__secondary {
+  color: color-mix(in srgb, var(--color-on-selected) 75%, transparent);
+}
+
+.ui-list-item[data-selected] .ui-icon-button:not([data-danger]) {
+  color: var(--color-on-selected);
+}
+
+.ui-list-item[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ui-list-item__leading,
+.ui-list-item__trailing {
+  display: flex;
+  align-items: center;
+  color: var(--color-ink-500);
+}
+
+.ui-list-item__leading {
+  grid-column-start: 1;
+  margin-inline-end: var(--ui-list-icon-gap);
+}
+
+.ui-list-item__trailing {
+  grid-column-start: 3;
+  justify-self: end;
+  margin-inline-start: var(--ui-list-icon-gap);
+}
+
+.ui-list-item__content {
+  grid-column-start: 2;
+  display: grid;
+  gap: var(--ui-list-content-gap);
+  min-width: 0;
+}
+
+.ui-list-item__primary {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ui-list-item__secondary {
+  min-height: 1rem;
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-ink-500);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ui-list-item[data-reverse] .ui-list-item__primary {
+  order: 2;
+}
+
+.ui-list-item[data-reverse] .ui-list-item__secondary {
+  order: 1;
+}

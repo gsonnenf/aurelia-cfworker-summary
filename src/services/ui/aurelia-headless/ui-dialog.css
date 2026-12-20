@@ -1,0 +1,31 @@
+/*
+ * Plain-CSS translation of headless-tailwind's ui-dialog-theme.css.
+ *
+ * Baseline chrome for every native modal <dialog> opened through
+ * @aurelia/dialog: centered, card border, dimmed backdrop. Dialogs that need a
+ * specific size override it with a higher-specificity `dialog:has(.x)` rule.
+ * Requires the tokens in headless-tokens.css.
+ */
+
+dialog {
+  inset: 0;
+  max-width: min(95vw, 40rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-card-border);
+  border-radius: 1rem;
+  background-color: var(--color-canvas);
+  color: var(--color-ink-900);
+  outline: none;
+  box-shadow: var(--ui-shadow-2xl);
+  overflow: visible;
+}
+
+dialog::backdrop {
+  background: var(--color-backdrop);
+}
+
+/* stylelint-disable-next-line selector-class-pattern */
+dialog .ui-popup__panel {
+  z-index: 100;
+}
