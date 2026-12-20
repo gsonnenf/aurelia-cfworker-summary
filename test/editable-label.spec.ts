@@ -820,4 +820,79 @@ describe('editable-label', () => {
       assert.isFalse(f.component.editing);
     });
   });
+
+  describe('placeholder', () => {
+    const mountEmpty = async (attrs = 'placeholder="Add text"') => {
+      const f = await mount(attrs);
+      f.model.label = '';
+      await flush();
+      return f;
+    };
+
+    it('shows the placeholder while the value is empty', async () => {
+      const f = await mountEmpty();
+
+      assert.strictEqual(f.text()!.textContent, 'Add text');
+      assert.isTrue(f.text()!.classList.contains('editable-label-placeholder'));
+    });
+
+    it('shows the value, not the placeholder, once there is one', async () => {
+      const f = await mount('placeholder="Add text"');
+
+      assert.strictEqual(f.text()!.textContent, 'original');
+      assert.isFalse(f.text()!.classList.contains('editable-label-placeholder'));
+    });
+
+    it('shows nothing when no placeholder is set', async () => {
+      const f = await mountEmpty('');
+
+      assert.strictEqual(f.text()!.textContent, '');
+      assert.isFalse(f.text()!.classList.contains('editable-label-placeholder'));
+    });
+
+    it('opens an empty editor carrying the native placeholder', async () => {
+      const f = await mountEmpty();
+
+      f.dblclick();
+      await flush();
+
+      assert.strictEqual(f.openInput().value, '');
+      assert.strictEqual(f.openInput().placeholder, 'Add text');
+    });
+
+    it('sets the native placeholder on a textarea editor too', async () => {
+      const f = await mountEmpty('placeholder="Add text" edit-element="textarea"');
+
+      f.dblclick();
+      await flush();
+
+      assert.strictEqual(f.openInput().tagName, 'TEXTAREA');
+      assert.strictEqual(f.openInput().placeholder, 'Add text');
+    });
+
+    it('never writes the placeholder to the value', async () => {
+      const f = await mountEmpty();
+
+      f.dblclick();
+      await flush();
+      f.press('Enter');
+      await flush();
+
+      assert.strictEqual(f.model.label, '');
+      assert.strictEqual(f.text()!.textContent, 'Add text');
+    });
+
+    it('returns to the placeholder when the value is cleared', async () => {
+      const f = await mount('placeholder="Add text"');
+
+      f.dblclick();
+      await flush();
+      f.type('');
+      f.press('Enter');
+      await flush();
+
+      assert.strictEqual(f.model.label, '');
+      assert.strictEqual(f.text()!.textContent, 'Add text');
+    });
+  });
 });

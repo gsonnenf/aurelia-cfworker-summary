@@ -20,6 +20,11 @@
   white-space: pre-wrap;
 }
 
+.editable-label-placeholder {
+  color: #999;
+  font-style: italic;
+}
+
 .editable-label-input {
   width: 100%;
   font: inherit;

@@ -48,6 +48,11 @@ export class EditableLabel {
    * the apply key, since Enter has to stay available for a line break.
    */
   @bindable editElement: EditElement = 'input';
+  /**
+   * Shown when `value` is empty, and as the editor's native placeholder.
+   * Display only: it is never written to `value`.
+   */
+  @bindable placeholder = '';
   @bindable editBlurAction: EditBlurAction = 'apply';
   @bindable editExitTrigger: EditExitTrigger = 'default';
   @bindable editInvalidAction: EditInvalidAction = 'cancel';
@@ -84,6 +89,11 @@ export class EditableLabel {
   /** True when a key gesture is configured, so the text needs to be focusable. */
   get needsTabIndex(): boolean {
     return this.gestures.some(g => g.key !== undefined);
+  }
+
+  /** True when the text element should show the placeholder instead of `value`. */
+  get showPlaceholder(): boolean {
+    return !this.value && this.placeholder !== '';
   }
 
   /** Drives the template's choice of editor. */

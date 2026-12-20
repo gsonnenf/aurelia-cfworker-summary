@@ -7,6 +7,8 @@ import {
   EditableLabelCoerceMock,
   EditableLabelCustomExitMock,
   EditableLabelOneLineMock,
+  EditableLabelPlaceholderMock,
+  type EditableLabelPlaceholderArgs,
   EditableLabelPriceMock,
   EditableLabelRequiredMock,
   EditableLabelSmokeMock,
@@ -255,4 +257,27 @@ export const TextareaFoldedToOneLine: Story = {
     `,
   }),
   args: EditableLabelOneLineMock,
+};
+
+/**
+ * Example 9: `placeholder` shows in grey italics while the value is empty,
+ * and the label can still be double-clicked to edit. It is display only:
+ * the model values stay `""`, and committing an empty edit brings the
+ * placeholder back. It behaves the same for `input` and `textarea`.
+ */
+export const PlaceholderWhenEmpty: StoryObj<EditableLabelPlaceholderArgs> = {
+  render: () => ({
+    template: `
+      <p><editable-label value.bind="title" placeholder="Add a title…"></editable-label></p>
+      <p style="white-space: normal">
+        <editable-label
+          value.bind="description"
+          edit-element="textarea"
+          placeholder="Add a description…">
+        </editable-label>
+      </p>
+      <p>Model values: <strong>"\${title}"</strong> / <strong>"\${description}"</strong></p>
+    `,
+  }),
+  args: EditableLabelPlaceholderMock,
 };

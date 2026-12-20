@@ -55,6 +55,21 @@ An html text element that can be edited in place.
   scrollbar appearing beside it, so the height can be a line out until the
   next keystroke.
 
+## Placeholder
+- A `placeholder` attribute sets text shown when `value` is empty. The
+  default is `''`, which shows nothing.
+- The placeholder is display only. It is never written to `value` and never
+  passed to the validator.
+- It is rendered by the same text element as `value`, with an added
+  `editable-label-placeholder` class (grey, italic) that the host can
+  restyle.
+- Because it fills the otherwise empty text element, an empty label still
+  has something to double-click or right-click, so the edit trigger keeps
+  working.
+- It behaves the same under `input` and `textarea`.
+- In edit mode the editor opens empty, showing the same text as its native
+  `placeholder` attribute.
+
 ## Validation
 - There should be a validator callback hook.
 - By default, if validation fails it should cancel the edit.
@@ -78,6 +93,7 @@ An html text element that can be edited in place.
 | `value` | string | `''` | The text. Two-way by default, so `value.bind` is enough. |
 | `edit-trigger` | `<event[]>` \| `custom` | `dblclick` | Gestures that enter edit mode. Any DOM event name, optionally `:key` — e.g. `dblclick keydown:F5 keydown:Enter`. Key names are `KeyboardEvent.key` values, so they are case-sensitive. `custom` to drive it via `startEdit()`. |
 | `edit-element` | `input` \| `textarea` | `input` | Which element edits the text. `textarea` accepts line breaks, and wraps both the pending text and the rendered text. |
+| `placeholder` | string | `''` | Text shown, styled as a placeholder, when `value` is empty. Display only: never written to `value`. Also set as the editor's native `placeholder`. |
 | `edit-exit-trigger` | `default` \| `custom` | `default` | What actions exit edit mode. `default` applies on Enter and cancels on Escape; under `edit-element="textarea"` Shift+Enter inserts a line break rather than applying. `custom` switches them off for the host to handle. |
 | `edit-blur-action` | `apply` \| `cancel` \| `ignore` | `apply` | What a focus change does to a pending edit. |
 | `edit-invalid-action` | `cancel` \| `edit-mode` | `cancel` | What a failed validation does to a pending edit. edit-mode keeps it in edit mode. |
@@ -317,5 +333,25 @@ rather than relying on the editor to prevent it:
 export class MyApp {
   summary = 'A summary.';
   oneLine = (text: string) => ({ valid: true, text: text.replace(/\s*\n+\s*/g, ' ') });
+}
+```
+
+### 9. Show a placeholder when the value is empty
+
+The placeholder shows in grey italics while `description` is empty, and the
+label can still be double-clicked to start an edit. Committing an empty edit
+brings the placeholder back; `description` stays `''`.
+
+```html
+<editable-label
+  value.bind="description"
+  edit-element="textarea"
+  placeholder="Add a description…">
+</editable-label>
+```
+
+```ts
+export class MyApp {
+  description = '';
 }
 ```

@@ -149,6 +149,17 @@ export const EditableLabelOneLineMock: EditableLabelOneLineArgs = {
   oneLine: (text: string) => ({ valid: true, text: text.replace(/\s*\n+\s*/g, ' ') }),
 };
 
+/** Example 9: empty values, so the placeholder shows. */
+export interface EditableLabelPlaceholderArgs {
+  title: string;
+  description: string;
+}
+
+export const EditableLabelPlaceholderMock: EditableLabelPlaceholderArgs = {
+  title: '',
+  description: '',
+};
+
 
   // Dev hook: exposes mocks on the Storybook top frame as `Mock`, so the model
 // can be inspected from the console without switching to the preview iframe.
@@ -165,3 +176,4 @@ Mock.EditableLabelButtonsMock = EditableLabelButtonsMock;
 Mock.EditableLabelCustomExitMock = EditableLabelCustomExitMock;
 Mock.EditableLabelTextareaMock = EditableLabelTextareaMock;
 Mock.EditableLabelOneLineMock = EditableLabelOneLineMock;
+Mock.EditableLabelPlaceholderMock = EditableLabelPlaceholderMock;
