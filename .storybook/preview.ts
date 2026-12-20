@@ -17,8 +17,8 @@ const preview = {
           'Main',
           'MainComponents', 
             ['SessionWorkspace', [
-              'WorkspaceView', 
-                ['Default', 'Single', 'Scroll', 'Empty Chat Session', 'Empty Workspace', '*'], 
+              'WorkspaceView',
+                ['Default', 'Single', 'Scroll', 'Null Summary', 'Empty Chat', 'Empty Workspace', '*'],
               'ChatSessionView',
                 ['ChatSessionView',
                   ['Default', 'Single', 'Scroll', 'Empty Chat Session', 'Empty Workspace', '*'],

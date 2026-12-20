@@ -8,7 +8,6 @@
          contextmenu.trigger:prevent="openSessionMenu(chat, $event)">
       <editable-label class="master-label" value.bind="chat.label"></editable-label>
       <div class="master-meta" if.bind="chat.summarySession">
-        <span>${chat.summarySession.timestamp.toLocaleDateString()}</span>
         <span>${chat.summarySession.summaries.length} items</span>
       </div>
       <div class="tag-group" if.bind="chat.summarySession">

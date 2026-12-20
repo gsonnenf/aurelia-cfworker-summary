@@ -65,7 +65,6 @@ function addSummarySession_Default1(chatSession: ChatSession): void {
   const summaryDescription = 'summary: Mock summary session for session 1 of workspace-default.mock.ts: a system '
     + 'prompt followed by two user and assistant exchanges, summarized in two items.';
   const tags = ['mock', 'default', 'session-1'];
-  const timestamp = new Date();
   const chatItems = chatSession.chatItemList;
 
   const summaries = [
@@ -92,7 +91,7 @@ function addSummarySession_Default1(chatSession: ChatSession): void {
         { chatItemId: chatItems[4].id }])
     ),
   ];
-  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, timestamp, summaries, tags);
+  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, summaries, tags);
 }
 
 function createChatSession_Default2(): ChatSession {
@@ -119,7 +118,6 @@ function addSummarySession_Default2(chatSession: ChatSession): void {
   const summaryDescription = 'summary: Mock summary session for session 2 of workspace-default.mock.ts: one '
     + 'assistant message summarized in one item.';
   const tags = ['mock', 'default', 'session-2'];
-  const timestamp = new Date();
   const chatItems = chatSession.chatItemList;
 
   const summaries = [
@@ -132,7 +130,7 @@ function addSummarySession_Default2(chatSession: ChatSession): void {
       new SummaryProvenance([{ chatItemId: chatItems[0].id }])
     ),
   ];
-  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, timestamp, summaries, tags);
+  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, summaries, tags);
 }
 
 function createChatSession_Default3(): ChatSession {
@@ -151,10 +149,9 @@ function addSummarySession_Default3(chatSession: ChatSession): void {
   const id = crypto.randomUUID();
   const summaryDescription = '';
   const tags: string[] = [];
-  const timestamp = new Date();
 
   const summaries: SummaryItem[] = [];
-  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, timestamp, summaries, tags);
+  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, summaries, tags);
 }
 
 function createChatSession_Default4(): ChatSession {
@@ -184,7 +181,6 @@ function addSummarySession_Default4(chatSession: ChatSession): void {
   const summaryDescription = 'summary: Mock summary session for session 4 of workspace-default.mock.ts: one user '
     + 'and assistant exchange summarized in one item.';
   const tags = ['session-4'];
-  const timestamp = new Date();
   const chatItems = chatSession.chatItemList;
 
   const summaries = [
@@ -199,5 +195,5 @@ function addSummarySession_Default4(chatSession: ChatSession): void {
         { chatItemId: chatItems[1].id }])
     ),
   ];
-  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, timestamp, summaries, tags);
+  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, summaries, tags);
 }

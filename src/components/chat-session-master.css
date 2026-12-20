@@ -42,8 +42,17 @@
 .chat-session-master .master-description {
   display: block;
   min-width: 0;
+  margin-top: 2px;
   font-size: 12px;
-  color: #444;
+  color: #666;
+}
+
+.chat-session-master .master-description .editable-label-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 
 .chat-session-master .master-meta {
@@ -53,6 +62,22 @@
   margin-top: 2px;
   font-size: 12px;
   color: #666;
+}
+
+.chat-session-master .tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+  margin-left: -6px;
+}
+
+.chat-session-master .tag {
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: #ededed;
+  color: #444;
+  font-size: 11px;
 }
 
 .chat-session-master .master-controls {

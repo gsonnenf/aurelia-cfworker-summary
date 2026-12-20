@@ -6,7 +6,6 @@ export class SummarySession {
     public chatSession: ChatSession,
     public id: string,
     public summaryDescription: string,
-    public timestamp: Date,
     public summaries: SummaryItem[] = [],
     public tags: string[] = [],
   ) {}
@@ -16,7 +15,6 @@ export class SummarySession {
       chatSession ?? ChatSession.createEmptyChatSession(),
       crypto.randomUUID(),
       '',
-      new Date(),
     );
   }
 }

@@ -7,10 +7,14 @@
          click.trigger="select(chatSession)"
          contextmenu.trigger:prevent="openSessionMenu(chatSession, $event)">
       <editable-label class="master-label" value.bind="chatSession.label"></editable-label>
-      <editable-label class="master-description" value.bind="chatSession.description"></editable-label>
+      <editable-label class="master-description" value.bind="chatSession.description" edit-element="textarea"></editable-label>
       <div class="master-meta">
+        <span>${chatSession.chatItemList.length} msg</span>
+        <span>${chatSession.summarySession ? `${chatSession.summarySession.summaries.length} summary` : 'no summary'}</span>
         <span>${chatSession.lastMessageTime.toLocaleDateString()}</span>
-        <span>${chatSession.chatItemList.length} messages</span>
+      </div>
+      <div class="tag-group" if.bind="chatSession.summarySession">
+        <span class="tag" repeat.for="tag of chatSession.summarySession.tags">${tag}</span>
       </div>
     </div>
     <div class="empty-state" if.bind="!chatSessions.length">No chat sessions.</div>

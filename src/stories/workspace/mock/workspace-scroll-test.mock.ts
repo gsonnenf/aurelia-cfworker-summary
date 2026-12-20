@@ -32,9 +32,8 @@ function addEmptySummarySession_ScrollTest(chatSession: ChatSession): void {
   const id = crypto.randomUUID();
   const summaryDescription = '';
   const tags: string[] = [];
-  const timestamp = new Date();
   const summaries: SummaryItem[] = [];
-  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, timestamp, summaries, tags);
+  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, summaries, tags);
 }
 
 function createChatSession_ScrollTest(sessionNumber: number): ChatSession {
@@ -117,7 +116,6 @@ function addSummarySession_ScrollTest(chatSession: ChatSession, sessionNumber: n
   const id = crypto.randomUUID();
   const summaryDescription = `summary: Troubleshooting summary quality, formatting and performance. Session Number: ${sessionNumber}`;
   const tags: string[] = [];
-  const timestamp = new Date();
   const chatItems = chatSession.chatItemList;
 
   const summaries = [
@@ -170,7 +168,7 @@ function addSummarySession_ScrollTest(chatSession: ChatSession, sessionNumber: n
         { chatItemId: chatItems[12].id }])
     ),
   ];
-  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, timestamp, summaries, tags);
+  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, summaries, tags);
 }
 
 

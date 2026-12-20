@@ -58,7 +58,11 @@ export const Scroll: Story = {
   render: withWorkspace(createMockWorkspace_ScrollTest),
 };
 
-export const EmptyChatSession: Story = {
+export const NullSummary: Story = {
+  render: withWorkspace(() => createMockWorkbench_All().getWorkspaceById('nullSummary')!),
+};
+
+export const EmptyChat: Story = {
   render: withWorkspace(() => createMockWorkbench_All().getWorkspaceById('emptySession')!),
 };
 

@@ -35,7 +35,6 @@ function addSummarySession_Single(chatSession: ChatSession): void {
   const id = crypto.randomUUID();
   const summaryDescription = 'summary: User asks if an automated PDF export of conversations exists.';
   const tags = ['export'];
-  const timestamp = new Date();
   const chatItems = chatSession.chatItemList;
 
   const summaries = [
@@ -45,5 +44,5 @@ function addSummarySession_Single(chatSession: ChatSession): void {
       new SummaryProvenance([{ chatItemId: chatItems[0].id }])
     ),
   ];
-  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, timestamp, summaries, tags);
+  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, summaries, tags);
 }

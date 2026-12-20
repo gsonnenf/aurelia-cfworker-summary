@@ -58,7 +58,6 @@ function addSummarySession_Empty(chatSession: ChatSession): void {
   const id = crypto.randomUUID();
   const summaryDescription = '';
   const tags: string[] = [];
-  const timestamp = new Date();
   const summaries: SummaryItem[] = [];
-  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, timestamp, summaries, tags);
+  chatSession.summarySession = new SummarySession(chatSession, id, summaryDescription, summaries, tags);
 }

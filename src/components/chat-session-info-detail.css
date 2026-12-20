@@ -1,0 +1,157 @@
+.chat-session-info-detail {
+  --accent-color: #1976d2;
+  --accent-surface: #e3f0fb;
+  --divider: 1px solid #eee;
+  --field-border: #ccc;
+
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  box-sizing: border-box;
+
+  .info-title {
+    margin: 0 0 16px;
+    padding-bottom: 6px;
+    border-bottom: var(--divider);
+    font-size: 15px;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    color: #777;
+    overflow-wrap: anywhere;
+  }
+
+  .info-section + .info-section {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: var(--divider);
+  }
+
+  .info-section + .summary-info {
+    border-top-color: #ddd;
+  }
+
+  .info-heading {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #666;
+  }
+
+  .info-list {
+    display: grid;
+    grid-template-columns: minmax(8em, max-content) 1fr;
+    gap: 5px 12px;
+    margin: 0;
+    font-size: 13px;
+
+    dt {
+      color: #666;
+    }
+
+    dd {
+      margin: 0;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .info-id {
+      letter-spacing: 0.03em;
+    }
+  }
+
+  .info-list + .info-list {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: var(--divider);
+  }
+
+  .info-editable {
+    row-gap: 8px;
+
+    dt {
+      padding-top: 5px;
+      color: #444;
+      font-weight: 700;
+    }
+  }
+
+  .tag-editor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .info-editable :is(.editable-label-text, .editable-label-textarea),
+  .tag-editor {
+    box-sizing: border-box;
+    padding: 4px 6px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+  }
+
+  .info-editable :is(.editable-label-text, .editable-label-textarea) {
+    font-size: 15px;
+  }
+
+  .info-editable .editable-label-textarea,
+  .tag-editor {
+    border-color: var(--field-border);
+  }
+
+  .info-editable .editable-label-textarea:focus,
+  .tag-editor:focus-within {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 2px var(--accent-surface);
+  }
+
+  .multiline-label :is(.editable-label-text, .editable-label-textarea) {
+    min-height: calc(2lh + 10px);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 1px 4px 1px 8px;
+    border-radius: 10px;
+    background: #ededed;
+    color: #444;
+    font-size: 12px;
+  }
+
+  .tag-remove {
+    display: inline-flex;
+    padding: 1px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: #888;
+    cursor: pointer;
+
+    &:hover {
+      background: #d6d6d6;
+      color: #c62828;
+    }
+  }
+
+  .tag-input {
+    flex: 1 1 80px;
+    min-width: 80px;
+    padding: 0 2px;
+    border: none;
+    font: inherit;
+    outline: none;
+  }
+
+  .empty-state {
+    padding: 10px;
+    color: #888;
+    font-style: italic;
+  }
+}
