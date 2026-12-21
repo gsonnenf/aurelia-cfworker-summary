@@ -45,8 +45,8 @@
     "vitest": "^5.0.4"
   },
   "scripts": {
-    "lint:js": "eslint \"src/**/*.{js,ts}\" \"test/**/*.{js,ts}\"",
-    "lint:css": "stylelint \"src/**/*.css\"",
+    "lint:js": "eslint \"src/**/*.{js,ts}\" \"stories/**/*.{js,ts}\" \"test/**/*.{js,ts}\"",
+    "lint:css": "stylelint \"src/**/*.css\" \"stories/**/*.css\"",
     "lint": "npm run lint:js && npm run lint:css",
     "pretest": "npm run lint && npm run typecheck",
     "start": "vite",

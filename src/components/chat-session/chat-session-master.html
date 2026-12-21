@@ -1,0 +1,33 @@
+<import from="@tabler/icons-webfont/dist/tabler-icons.min.css"></import>
+<import from="../lib/editable-label/editable-label"></import>
+<div class="chat-session-master">
+  <div class="master-list" tabindex="0" keydown.trigger="onMasterKeydown($event)">
+    <div class="master-row ${chatSession === selected ? 'active' : ''}"
+         repeat.for="chatSession of chatSessions"
+         click.trigger="select(chatSession)"
+         contextmenu.trigger:prevent="openSessionMenu(chatSession, $event)">
+      <editable-label class="master-label" value.bind="chatSession.label"></editable-label>
+      <editable-label class="master-description" value.bind="chatSession.description" edit-element="textarea"></editable-label>
+      <div class="master-meta">
+        <span>${chatSession.chatItemList.length} msg</span>
+        <span>${chatSession.summarySession ? `${chatSession.summarySession.summaries.length} summary` : 'no summary'}</span>
+        <span>${chatSession.lastMessageTime.toLocaleDateString()}</span>
+      </div>
+      <div class="tag-group" if.bind="chatSession.summarySession">
+        <span class="tag" repeat.for="tag of chatSession.summarySession.tags">${tag}</span>
+      </div>
+    </div>
+    <div class="empty-state" if.bind="!chatSessions.length">No chat sessions.</div>
+  </div>
+  <div class="master-controls">
+    <button class="icon-button add-button" title="Add" aria-label="Add"
+            click.trigger="addSession('below')">
+      <i class="ti ti-plus"></i>
+    </button>
+    <button class="icon-button trash-button" title="Delete" aria-label="Delete"
+            disabled.bind="!selected"
+            click.trigger="deleteSelected()">
+      <i class="ti ti-trash"></i>
+    </button>
+  </div>
+</div>

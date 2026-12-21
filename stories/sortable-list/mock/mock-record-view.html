@@ -1,0 +1,24 @@
+<import from="../../../src/components/lib/editable-label/editable-label"></import>
+<div class="mock-record-view" if.bind="record">
+  <editable-label value.bind="record.name"></editable-label>
+
+  <ui-segmented-control value.bind="record.status" label="Status">
+    <ui-segment value="draft">Draft</ui-segment>
+    <ui-segment value="active">Active</ui-segment>
+    <ui-segment value="archived">Archived</ui-segment>
+  </ui-segmented-control>
+
+  <ui-slider value.bind="record.volume" min="0" max="100" label="Volume"></ui-slider>
+
+  <label>Start <input type="date" value.bind="record.startDate"></label>
+
+  <ui-datepicker value.bind="record.endDate"
+                 change.trigger="record.endDate = $event.target.value"
+                 format="yyyy-MM-dd"
+                 inputmask-format="yyyy-MM-dd"
+                 label="End"></ui-datepicker>
+
+  <ui-checkbox checked.bind="record.enabled" label="Enabled"></ui-checkbox>
+
+  <ui-chip selected.bind="record.favorite">Favorite</ui-chip>
+</div>

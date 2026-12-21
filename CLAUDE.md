@@ -35,8 +35,8 @@ Make file modification with the `Edit` or `Write` tool, not with `Bash`. The VSC
 ```bash
 npm start                # Vite dev server on http://localhost:9000 (auto-opens a browser unless CI is set)
 npm run build            # production build to dist/
-npm run lint             # eslint (src + test) followed by stylelint (src/**/*.css)
-npm run typecheck        # tsc --noEmit over src + test (does not check .html template bindings)
+npm run lint             # eslint (src + stories + test) followed by stylelint (src + stories CSS)
+npm run typecheck        # tsc --noEmit over src + stories + test (does not check .html template bindings)
 npm test                 # lint and typecheck (via pretest), then vitest — a single run, not watch mode
 npm run storybook        # Storybook dev server on port 6006
 npm run build-storybook
@@ -76,7 +76,7 @@ Consequences:
 - `src/services/` — implementations of the contracts, mirroring the same split. `src/services/api/` is still empty.
   - `src/services/ui/` — imperative UI that renders its own DOM outside Aurelia's view hierarchy (a SweetAlert toast or dialog wrapper, for example). The dividing line against `src/components/` is whether the thing is used by writing a tag in a template or by calling a method on an injected class.
   - `src/services/api/` — implementations of the `contracts/api/` interfaces
-- `src/stories/` — Storybook stories plus `*.mock.ts` fixture data. Stories are discovered anywhere under `src/` by the `*.stories.ts` glob, so they may also sit next to a component (as `src/my-app.stories.ts` does).
+- `stories/` — Storybook stories plus `*.mock.ts` fixture data, kept outside `src/`; imports reach into the app via `../../src/...`. Stories are discovered under both `stories/` and `src/` by the `*.stories.ts` glob in `.storybook/main.ts`, so one may also sit next to a component. `vite.config.ts` widens the Aurelia plugin's `include` to `{src,stories}` so convention-paired mock components here (e.g. `sortable-list/mock/mock-record-view`) still get their templates.
 - `test/` — Vitest specs (`*.spec.ts`), kept outside `src/`
 
 ### UI services

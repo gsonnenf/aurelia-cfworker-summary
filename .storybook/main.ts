@@ -3,7 +3,7 @@ import type { StorybookConfig } from 'storybook/internal/types';
 import { mergeConfig, type InlineConfig } from 'vite';
 
 const config: StorybookConfig & { viteFinal?: (config: InlineConfig, options: { configType: string }) => InlineConfig | Promise<InlineConfig> } = {
-  stories: ['../src/**/*.stories.@(ts|tsx|js|jsx|mdx)'],
+  stories: ['../stories/**/*.stories.@(ts|tsx|js|jsx|mdx)', '../src/**/*.stories.@(ts|tsx|js|jsx|mdx)'],
   addons: [
     '@storybook/addon-links',
     '@storybook/addon-vitest',

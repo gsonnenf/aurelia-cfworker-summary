@@ -15,6 +15,7 @@ export default defineConfig({
   plugins: [
     aurelia({
       useDev: true,
+      include: '{src,stories}/**/*.{ts,js,html}',
     }),
     nodePolyfills(),
   ],
