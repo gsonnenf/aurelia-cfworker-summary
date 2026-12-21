@@ -9,6 +9,7 @@
                          contextmenu.trigger:prevent="openItemMenu(item, $event)"
                          item.bind="item"
                          item-component.bind="itemComponent"
+                         sortable.bind="!disableSort && !hideSort"
                          can-move-up.bind="!$first"
                          can-move-down.bind="!$last"
                          move-up.bind="() => moveItem(item, -1)"
@@ -17,13 +18,14 @@
     </template>
     <div class="sl-empty-state" else>${noListText}</div>
   </div>
-  <div class="sl-controls">
+  <div class="sl-controls" if.bind="!hideCrudUi">
     <button class="sl-icon-button sl-add-button" title="Add" aria-label="Add"
-            if.bind="createItem"
+            if.bind="createItem && !disableAdd"
             click.trigger="addItem('below')">
       <i class="ti ti-plus"></i>
     </button>
     <button class="sl-icon-button sl-trash-button" title="Delete" aria-label="Delete"
+            if.bind="!disableDelete"
             disabled.bind="!selectedItems.length"
             click.trigger="deleteSelectedItems()">
       <i class="ti ti-trash"></i>

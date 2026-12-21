@@ -1,0 +1,14 @@
+<import from="../../lib/editable-label/editable-label"></import>
+<div class="chat-session-item" if.bind="chatItem">
+  <div class="chat-item-content">
+    <editable-label class="editable-label" value.bind="chatItem.content" edit-element="textarea" placeholder="Add a message..."></editable-label>
+  </div>
+  <div class="chat-item-footer">
+    <select class="chat-item-role" value.bind="chatItem.role" aria-label="Role">
+      <option repeat.for="role of roles" value.bind="role">${role}</option>
+    </select>
+    <span class="chat-item-id" title.bind="chatItem.id">${chatItem.id}</span>
+    <span class="chat-item-date">${dateText}</span>
+  </div>
+</div>
+<div class="chat-session-item chat-session-item-placeholder" else>Null Chat Item.</div>

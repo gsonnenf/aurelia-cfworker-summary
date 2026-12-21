@@ -85,6 +85,7 @@ const withItemComponent = (
   itemComponent: unknown,
   createItem?: (index: number) => unknown,
   createItems: () => unknown[] = createMockExampleItems,
+  flags = '',
 ): Story['render'] => () =>
     defineAureliaStory({
       template: `
@@ -93,7 +94,8 @@ const withItemComponent = (
             <sortable-list items.bind="mockExampleItems"
                            item-component.bind="itemComponent"
                            selected-item.bind="selectedItem"
-                           create-item.bind="createItem"></sortable-list>
+                           create-item.bind="createItem"
+                           ${flags}></sortable-list>
           </div>
           <json-text item.bind="mockExampleItems"></json-text>
           <json-text item.bind="selectedItem"></json-text>
@@ -117,4 +119,29 @@ export const EditableLabel: Story = {
 
 export const HeadlessComponents: Story = {
   render: withItemComponent(MockRecordView, createNewMockRecord, createMockRecords),
+};
+
+export const NoSort: Story = {
+  name: 'No Sort',
+  render: withItemComponent(MockEditableLabelView, createNewMockExampleItem, createMockExampleItems, 'disable-sort'),
+};
+
+export const HideSort: Story = {
+  name: 'Hide Sort',
+  render: withItemComponent(MockEditableLabelView, createNewMockExampleItem, createMockExampleItems, 'hide-sort'),
+};
+
+export const NoAdd: Story = {
+  name: 'No Add',
+  render: withItemComponent(MockEditableLabelView, createNewMockExampleItem, createMockExampleItems, 'disable-add'),
+};
+
+export const NoDelete: Story = {
+  name: 'No Delete',
+  render: withItemComponent(MockEditableLabelView, createNewMockExampleItem, createMockExampleItems, 'disable-delete'),
+};
+
+export const HideCrud: Story = {
+  name: 'Hide Crud',
+  render: withItemComponent(MockEditableLabelView, createNewMockExampleItem, createMockExampleItems, 'hide-crud-ui'),
 };

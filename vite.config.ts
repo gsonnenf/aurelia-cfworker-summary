@@ -16,6 +16,7 @@ export default defineConfig({
     aurelia({
       useDev: true,
       include: '{src,stories}/**/*.{ts,js,html}',
+      standardDecoratorInclude: '{src,stories}/**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs}',
     }),
     nodePolyfills(),
   ],

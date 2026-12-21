@@ -7,6 +7,9 @@ import type { MasterDetailContext } from '../master-detail-view/master-detail-vi
 /** Fraction of the visible list, on the side a row is moving toward, where a move is scroll-anchored. */
 const ANCHOR_ZONE = 0.65;
 
+/** Lets a bare attribute (`<sortable-list disable-sort>`) count as true. */
+const asBoolean = (value: unknown): boolean => value === '' || value === true || value === 'true';
+
 export class SortableList {
   /** Standalone only. A pane shows the context's currentList instead. */
   @bindable items: unknown[] | null = null;
@@ -21,6 +24,14 @@ export class SortableList {
 
   @bindable emptyText = 'This list is empty.';
   @bindable noListText = 'No list selected.';
+
+  @bindable({ set: asBoolean }) disableSort = false;
+  /** Hides the move-up/down pane only; the arrow keys still reorder. */
+  @bindable({ set: asBoolean }) hideSort = false;
+  @bindable({ set: asBoolean }) disableAdd = false;
+  @bindable({ set: asBoolean }) disableDelete = false;
+  /** Hides the add/delete bar only; right-click add and the Delete key still work. */
+  @bindable({ set: asBoolean }) hideCrudUi = false;
 
   /** Set only when composed as a master-detail-view pane. */
   context: MasterDetailContext | null = null;
@@ -95,7 +106,7 @@ export class SortableList {
     if (!this.selectedItems.includes(item)) {
       this.selectedItems = [item];
     }
-    if (!this.createItem) return;
+    if (!this.createItem || this.disableAdd) return;
     this.contextMenu.show({ items: this.addMenuItems, x: event.clientX, y: event.clientY }, this);
   }
 
@@ -105,6 +116,7 @@ export class SortableList {
    * the list and "below" the end. The new item becomes the selection.
    */
   addItem(where: 'above' | 'below') {
+    if (this.disableAdd) return;
     const items = this.list;
     if (!items) {
       this.messageDisplay.displayMessage('No list selected', DisplayType.Warning);
@@ -129,6 +141,7 @@ export class SortableList {
   }
 
   moveItem(item: unknown, offset: -1 | 1) {
+    if (this.disableSort) return;
     const items = this.list;
     if (!items) return;
     const index = items.indexOf(item);
@@ -207,11 +220,21 @@ export class SortableList {
   }
 
   onListKeydown(event: KeyboardEvent) {
-    if (event.key !== 'Delete') return;
     const target = event.target as HTMLElement;
-    if (target.closest('input, textarea, [contenteditable]')) return;
+    if (target.closest('input, textarea, select, [contenteditable]')) return;
     if (this.selectedItems.length === 0) return;
-    void this.deleteSelectedItems();
+
+    if (event.key === 'Delete') {
+      if (this.disableDelete) return;
+      void this.deleteSelectedItems();
+      return;
+    }
+
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      if (this.disableSort || this.selectedItems.length !== 1) return;
+      event.preventDefault();
+      this.moveItem(this.activeItem, event.key === 'ArrowUp' ? -1 : 1);
+    }
   }
 
   selectItem(item: unknown, event?: MouseEvent) {
@@ -227,6 +250,7 @@ export class SortableList {
   }
 
   async deleteSelectedItems() {
+    if (this.disableDelete) return;
     // Captured before the await: the confirmation yields, so neither
     // `this.list` nor `this.selectedItems` is guaranteed to still describe
     // the list these items came from.

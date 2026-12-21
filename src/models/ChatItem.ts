@@ -1,4 +1,6 @@
-export type ChatItemRole = 'user' | 'assistant' | 'system' | 'agent';
+export const CHAT_ITEM_ROLES = ['user', 'assistant', 'system', 'agent'] as const;
+
+export type ChatItemRole = typeof CHAT_ITEM_ROLES[number];
 
 export class ChatItem {
   constructor(

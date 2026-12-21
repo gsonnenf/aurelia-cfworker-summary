@@ -1,0 +1,9 @@
+<import from="../../lib/sortable-list/sortable-list"></import>
+<sortable-list class="chat-session-items-detail"
+               items.bind="items"
+               item-component.bind="itemComponent"
+               create-item.bind="createItem"
+               selected-items.bind="selectedItems"
+               selected-item.bind="selectedItem"
+               empty-text="This chat session has no messages."
+               no-list-text="Select a chat session to view its messages."></sortable-list>
