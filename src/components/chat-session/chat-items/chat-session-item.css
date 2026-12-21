@@ -15,6 +15,10 @@
   flex: 1 1 auto;
 }
 
+.sl-row:not(.selected) .chat-session-item .editable-label {
+  pointer-events: none;
+}
+
 .chat-session-item .chat-item-footer {
   display: flex;
   align-items: center;
