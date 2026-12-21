@@ -63,7 +63,7 @@ Aurelia 2 single-page app scaffolded by `aurelia/new` (Vite + TypeScript + Vites
 Consequences:
 
 - Keep the three files side by side with identical base names; renaming one means renaming all.
-- Components are not registered globally. To use one inside another's template, add `<import from="./path/to/component"></import>` at the top of that template. The same `<import>` tag pulls in third-party CSS (see `summary-item-view.html` importing the Tabler icon webfont).
+- Components are not registered globally. To use one inside another's template, add `<import from="./path/to/component"></import>` at the top of that template. The same `<import>` tag pulls in third-party CSS (see `lib/sortable-list/sortable-list.html` importing the Tabler icon webfont).
 - Public inputs are declared with `@bindable` from `aurelia` and bound in templates as `prop.bind="..."`.
 
 ### Layout
