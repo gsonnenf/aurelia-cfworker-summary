@@ -23,6 +23,8 @@ export class MasterDetailView {
   //Settings
   @bindable hideSingleTabMaster = false;
   @bindable hideSingleTabDetail = false;
+  /** Which pane the splitter sizes; the other pane fills the remaining width. */
+  @bindable sizedPane: 'master' | 'detail' = 'master';
   @bindable masterSize = 260;
   @bindable masterMin = 160;
   @bindable masterMax = 600;

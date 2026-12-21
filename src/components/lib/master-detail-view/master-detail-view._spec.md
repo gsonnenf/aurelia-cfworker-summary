@@ -24,8 +24,8 @@ list and current item owned by the layout, and the panes can swap sides.
 - A `<ui-splitter direction="horizontal">` from
   `@aurelia-ui-toolkits/headless` sits between the panes, used the same way
   as in `summary-list-view`.
-- The splitter resizes the master pane. The detail pane fills the remaining
-  width.
+- The splitter resizes the pane named by `sized-pane` (default the master).
+  The other pane fills the remaining width.
 - `master-size`, `master-min` and `master-max` pass through to the splitter's
   `size`, `min` and `max`.
 - The splitter styling matches `summary-list-view`: a 16px track, a grip
@@ -175,7 +175,8 @@ There are two kinds of swapping, and they work independently.
 | `detail-tab` | `PaneOption` | first of `detail-component-list` | Selected detail option. Two-way. |
 | `current-list` | `unknown[]` \| `null` | `null` | Items shown by the master. Passed to the panes as `context.currentList`. |
 | `current-item` | `unknown` | `undefined` | Item selected in the master, read by the detail. Two-way. |
-| `master-size` | number (px) | `260` | Starting width of the master pane. |
+| `sized-pane` | `'master'` \| `'detail'` | `'master'` | Pane the splitter sizes; the other fills. |
+| `master-size` | number (px) | `260` | Starting width of the sized pane. |
 | `master-min` | number (px) | `160` | Smallest width the splitter allows. |
 | `master-max` | number (px) | `600` | Largest width the splitter allows. |
 | `swapped` | boolean | `false` | `true` puts the master pane on the right. |

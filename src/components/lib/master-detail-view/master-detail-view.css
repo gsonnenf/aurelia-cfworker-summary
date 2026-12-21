@@ -18,6 +18,10 @@
   flex: 1 1 auto;
 }
 
+.md-sized-detail .md-master {
+  flex: 1 1 auto;
+}
+
 .md-content {
   flex: 1 1 auto;
   min-width: 0;

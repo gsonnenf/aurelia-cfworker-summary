@@ -25,12 +25,6 @@ const preview = {
                 'ChatSessionMaster',
                   ['Default', 'Single', 'Scroll', 'Empty Chat Session', 'Empty Workspace', '*'],
                 '*'],
-              'SummarySessionView',
-                ['SummarySessionView',
-                  ['Default', 'Single', 'Scroll', 'Empty Chat Session', 'Empty Workspace', '*'],
-                'SummarySessionMaster',
-                  ['Default', 'Single', 'Scroll', 'Empty Chat Session', 'Empty Workspace', '*'],
-                '*'],
               '*']
               ],
           '*',

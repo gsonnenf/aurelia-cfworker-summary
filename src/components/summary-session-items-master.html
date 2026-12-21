@@ -1,0 +1,9 @@
+<import from="./lib/sortable-list/sortable-list"></import>
+<sortable-list class="summary-session-items-master"
+               items.bind="items"
+               item-component.bind="itemComponent"
+               create-item.bind="createItem"
+               selected-items.bind="selectedItems"
+               selected-item.bind="selectedItem"
+               empty-text="This summary session has no summary items."
+               no-list-text="Select a summary session to view its summary items."></sortable-list>

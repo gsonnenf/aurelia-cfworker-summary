@@ -1,4 +1,4 @@
-<div class="md">
+<div class="md ${sizedPane === 'detail' ? 'md-sized-detail' : ''}">
   <div class="md-pane md-master">
     <div class="md-content">
       <au-compose component.bind="masterComponent" model.bind="context"></au-compose>
@@ -9,6 +9,7 @@
     </ui-tabs>
   </div>
   <ui-splitter class="md-splitter" direction="horizontal"
+               target.bind="sizedPane === 'detail' ? 'next' : 'previous'"
                size.bind="masterSize" min.bind="masterMin" max.bind="masterMax"></ui-splitter>
   <div class="md-pane md-detail">
     <div class="md-content">

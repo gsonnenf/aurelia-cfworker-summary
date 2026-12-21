@@ -1,0 +1,8 @@
+<import from="./lib/editable-label/editable-label"></import>
+<div class="summary-session-item" if.bind="summaryItem">
+  <p>
+    <editable-label class="editable-label" value.bind="summaryItem.summaryContent" edit-element="textarea" placeholder="Add a summary..."></editable-label>
+  </p>
+  <span class="summary-order">${summaryItem.order}</span>
+</div>
+<div class="summary-session-item summary-session-item-placeholder" else>Null Summary Item.</div>

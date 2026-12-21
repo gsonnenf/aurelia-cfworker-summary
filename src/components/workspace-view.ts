@@ -2,7 +2,6 @@ import { bindable, BindingMode } from 'aurelia';
 import { ChatSession } from '../models/ChatSession';
 import { Workspace } from '../models/Workspace';
 import type { MasterDetailPaneOption } from './lib/master-detail-view/master-detail-view';
-import { SummarySessionMaster } from './summary-session-master';
 import { ChatSessionMaster } from './chat-session-master';
 import { ChatSessionInfoDetail } from './chat-session-info-detail';
 import { SummaryItemView } from './summary-item-view';
@@ -13,7 +12,6 @@ export class WorkspaceView {
   @bindable({ mode: BindingMode.twoWay }) selected: ChatSession | null = null;
 
   readonly masters: MasterDetailPaneOption[] = [
-    { label: 'Summary', component: SummarySessionMaster },
     { label: 'Chat', component: ChatSessionMaster },
   ];
 
