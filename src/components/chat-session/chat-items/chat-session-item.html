@@ -1,7 +1,7 @@
 <import from="../../lib/editable-label/editable-label"></import>
 <div class="chat-session-item" if.bind="chatItem">
   <div class="chat-item-content">
-    <editable-label class="editable-label" value.bind="chatItem.content" edit-element="textarea" placeholder="Add a message..."></editable-label>
+    <editable-label class="editable-label" value.bind="chatItem.content" edit-element="textarea" edit-trigger="click" placeholder="Add a message..."></editable-label>
   </div>
   <div class="chat-item-footer">
     <select class="chat-item-role" value.bind="chatItem.role" aria-label="Role">
